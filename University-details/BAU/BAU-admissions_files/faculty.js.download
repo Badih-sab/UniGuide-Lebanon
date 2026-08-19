@@ -1,0 +1,153 @@
+$(document).ready(function () {
+    // Determine initial state based on Session or default to '0'
+    var facultyId = sessionStorage.getItem("facultyId") || "0";
+
+    var programLevelElement = document.getElementById("programLevel");
+    var programLevel = programLevelElement ? programLevelElement.value : null;
+
+    // Call the function once to set up the initial view and active state
+    loadFacultyPrograms(facultyId, programLevel);
+});
+//$(document).ready(function () {
+//    const items = document.querySelectorAll('#facultyListId li');
+//    items.forEach(item => {
+//        item.addEventListener('click', function () {
+//            // Remove 'cbp-filter-item-active' from all
+//            items.forEach(i => i.classList.remove('cbp-filter-item-active'));
+
+//            // Add 'cbp-filter-item-active' to the clicked one
+//            this.classList.add('cbp-filter-item-active');
+//        });
+//    });
+//    var programLevelElement = document.getElementById("programLevel");
+ 
+//    if (programLevelElement) {
+//        var programLevel = programLevelElement.value;
+       
+//        if (programLevel == "1") {
+//            loadFacultyPrograms(null, 1);
+//        }
+
+//    }
+//    else {
+//        loadFacultyPrograms(null);
+//    }
+ 
+//});
+function loadFacultyPrograms(facultyId, levelId) {
+    // 1. Reset ALL buttons first
+    document.querySelectorAll('.CallBAUPrograms').forEach(function (btn) {
+        btn.classList.remove('active', 'cbp-filter-item-active');
+    });
+
+    // 2. Set the ID (default to "0" if null)
+    var targetId = (facultyId == null || facultyId == 0) ? "0" : facultyId.toString();
+
+    // 3. Highlight the target button
+    var selectedBtn = document.getElementById(targetId);
+    if (selectedBtn) {
+        selectedBtn.classList.add('active', 'cbp-filter-item-active');
+    }
+
+    // 4. Handle Session Storage
+    if (targetId === "0") {
+        sessionStorage.removeItem("facultyId");
+        facultyId = null; // Send null to controller for "All"
+    } else {
+        sessionStorage.setItem("facultyId", targetId);
+    }
+
+    // 5. AJAX Call
+    $.ajax({
+        url: '/Admission/AcadPrograms-Programs',
+        type: 'GET',
+        data: { IdFaculty: facultyId, level: levelId },
+        success: function (result) {
+            document.getElementById('facultyPrograms').innerHTML = result;
+            setImageSrc();
+        },
+        error: function (response) {
+            if (response.status == 200) {
+                document.getElementById('facultyPrograms').innerHTML = response.responseText;
+                setImageSrc();
+            }
+        }
+    });
+}//function loadFacultyPrograms(facultyId, levelId) {
+//    // 1. Remove 'active' class from all buttons
+//    document.querySelectorAll('.CallBAUPrograms').forEach(function (btn) {
+//        btn.classList.remove('active');
+//    });
+
+//    // 2. Add 'active' class to the specific button clicked
+//    var selectedBtn = document.getElementById(facultyId);
+//    if (selectedBtn) {
+//        selectedBtn.classList.add('active');
+//    }
+//    if (facultyId == 0) {
+//        facultyId = null;
+//        sessionStorage.removeItem("facultyId");
+//    }
+
+//    if (facultyId != null && facultyId != 0) {
+//        sessionStorage.setItem("facultyId", facultyId);
+//    }
+//    else {
+//        var facultyIdSession = sessionStorage.getItem("facultyId");
+
+//        if (facultyIdSession != null) {
+//            facultyId = facultyIdSession;
+
+//            document.getElementById(facultyId).classList.add('cbp-filter-item-active');
+//        }
+//        else {
+//            document.getElementById("0").classList.add('cbp-filter-item-active');
+//        }
+//    }
+
+//    $.ajax({
+//        url: '/Admission/AcadPrograms-Programs',
+//        type: 'GET',
+//        async: false,
+//        dataType: 'json',
+//        data: { IdFaculty: facultyId, level: levelId },
+//        success: function (result) {
+//            console.log("-----------loadFacultyPrograms");
+//            console.log(result);
+//            document.getElementById('facultyPrograms').innerHTML = result;
+
+//            setImageSrc();
+//        },
+//        failure: function (response) {
+//            console.log(response);
+//        },
+//        error: function (response) {
+//            console.log(response);
+//            console.log('error... : *****   ' + response.responseText);
+//            if (response.status == 200) {
+//                document.getElementById('facultyPrograms').innerHTML = response.responseText;
+
+//                setImageSrc();
+//            }
+//        }
+//    });
+//}
+
+function setImageSrc() {
+    const images = document.querySelectorAll('img');
+
+    for (var i = 0; i < images.length; i++) {
+        if (!images[i].hasAttribute('src') || images[i].getAttribute('src') === '') {
+            images[i].src = "/Content/img/user_01.jpg";
+        }
+    }
+}
+
+function toggleDropdown(event, id) {
+    const menu = document.getElementById(id);
+    console.log(menu.style.display);
+    menu.style.display = (menu.style.display === "" || menu.style.display === "none") ? "block" : "none";
+
+    event.stopPropagation(); // prevent dropdown from closing
+    event.preventDefault();  // optional: avoid navigating if href="#"
+}

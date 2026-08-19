@@ -1,0 +1,889 @@
+
+$(document).ready(function () {
+    document.getElementById("contactSubmitBtn").style.display = "none";
+});
+
+function onCaptchaSuccess(token) {
+    document.getElementById("contactSubmitBtn").style.display = "inline-block";
+}
+
+function onCaptchaExpired() {
+    document.getElementById("contactSubmitBtn").style.display = "none";
+}
+
+function resetCaptcha() {
+    grecaptcha.reset();
+}
+
+function startSpinner() {
+    var loadingSpinner = document.getElementById("loadingSpinner");
+
+    loadingSpinner.style.display = "inline-block";
+}
+
+function stopSpinner() {
+    var loadingSpinner = document.getElementById("loadingSpinner");
+
+    loadingSpinner.style.display = "none";
+}
+
+function drawPublicationsChart() {
+    var chart = Highcharts.chart('researchPublications', {
+        chart: {
+            type: 'column',
+            backgroundColor: '#003571',
+        },
+        credits: {
+            enabled: false
+        },
+        exporting: {
+            enabled: false
+        },
+        title: {
+            text: 'Research Output in Scopus Indexed Journals over past 5 years',
+            style: {
+                fontSize: '15px',
+                fontFamily: 'PT Sans, sans-serif',
+                fontWeight: 'bold',
+                color: "#FFFFFF",
+            },
+        },
+        xAxis: {
+            type: 'category',
+            labels: {
+                rotation: -45,
+                style: {
+                    fontSize: '15px',
+                    fontFamily: 'PT Sans, sans-serif',
+                    color: "#FFFFFF"
+                }
+            }
+        },
+        yAxis: {
+            min: 0,
+            tickInterval: 20,
+            title: {
+                text: 'Faculty research Publications in Scopus Indexed Journals over the Past Years',
+                style: {
+                    fontSize: '15px',
+                    fontFamily: 'PT Sans, sans-serif',
+                    fontWeight: 'bold',
+                    color: "#FFFFFF",
+                }
+            },
+            labels: {
+
+                style: {
+                    fontSize: '15px',
+                    fontFamily: 'PT Sans, sans-serif',
+                    color: "#FFFFFF"
+                }
+            }
+        },
+        legend: {
+            enabled: false
+        },
+        subtitle: {
+            text: 'Peer-reviewed articles in international journals & conference proceedings',
+            align: 'center',
+            style: {
+                fontSize: '15px',
+                fontFamily: 'PT Sans, sans-serif',
+                fontWeight: 'bold',
+                fontStyle: 'italic',
+                color: "#FFFFFF"
+            },
+
+            verticalAlign: 'bottom'// Adjust the vertical position as needed
+        },
+        tooltip: {
+            pointFormat: '{series.name}: <b>{point.y:.0f}</b>'
+        },
+        series: [{
+            name: 'Publications',
+            color: "#FFFFFF",
+            data: [
+
+                ['2017', 70],
+                ['2018', 65],
+                ['2019', 86],
+                ['2020', 119],
+                ['2021', 88],
+                ['2022', 69],
+                ['2023', 72],
+                ['2024', 92],
+                ['2025', 93]
+
+
+            ],
+            dataLabels: {
+                enabled: false,
+                rotation: 0,
+                color: '#FFFFFF',
+                align: 'right',
+                format: '{point.y:.0f}', // one decimal
+                y: 30, // 10 pixels down from the top
+                style: {
+                    fontSize: '15px',
+                    fontFamily: 'PT Sans, sans-serif'
+                }
+            }
+        }]
+    });
+
+    setTimeout(function () {
+        $('.needreflow').each(function () { $(this).highcharts().reflow(); $(this).highcharts().redraw(); });
+    }, 1000);
+}
+
+function SubmitContactFaculty() {
+    startSpinner();
+
+    var name = document.getElementById("contactNameInputId").value;
+
+    var emailInput = document.getElementById("contactEmailInputId");
+    var email = emailInput.value.trim();
+    var campus = document.getElementById("contactCampusInputId").value;
+    var message = document.getElementById("contactMessageInputId").value;
+    var subject = document.getElementById("contactSubjectInputId").value;
+
+    var facultyParameter = document.getElementById("facultyParameter").value;
+    var sender = document.getElementById("sender").value;
+
+
+    if (!emailInput.checkValidity()) {
+
+        emailInput.reportValidity();
+
+        stopSpinner();
+
+        return;
+    }
+
+    var grecaptcharesponse = grecaptcha.getResponse();
+
+    if (name == "" || email == "" || subject == "" || campus == "" || message == "") {
+        $('#errorMessage').html("Please fill all data!");
+        $('#alertDanger').fadeIn(1000);
+        setTimeout(function () {
+            $('#alertDanger').fadeOut(1000);
+        }, 5000);
+
+        stopSpinner();
+
+
+        return;
+	}
+
+    var request = {
+        Subject: subject,
+        Name: name,
+        Email: email,
+        Message: message,
+        PhoneNumber: "",
+        School: "",
+        FacultyParameter: facultyParameter,
+        IdCampus: campus,
+        IdProgram: null,
+        IsUndergrad: false,
+        IsPostgrad: false,
+        SenderType: sender,
+        GreCaptchaResponse: grecaptcharesponse
+    };
+
+    console.log(request);
+
+	$.ajax({
+        url: '/BAUContact/SendByMail',
+		type: 'POST',
+        contentType: 'application/json',
+        dataType: 'json',
+        data: JSON.stringify(request), 
+		success: function (result) {
+
+            if (!result.success) {
+                $('#alertDanger').fadeIn(1000);
+                setTimeout(function () {
+                    $('#alertDanger').fadeOut(1000);
+                }, 5000);
+            }
+            else {
+                var alertList = document.querySelectorAll('#successMessage')
+                alertList.forEach(function (alert) {
+                    $('#successMessage').show();
+                    new bootstrap.Alert(alert)
+                })
+
+                setTimeout(function () {
+                    $('#successMessage').fadeOut(3000);
+                }, 5000);
+            }
+
+			stopSpinner();
+		},
+		failure: function (response) {
+			$('#alertDanger').fadeIn(1000);
+			setTimeout(function () {
+				$('#alertDanger').fadeOut(1000);
+			}, 5000);
+
+			stopSpinner();
+		},
+		error: function (response) {
+			$('#alertDanger').fadeIn(1000);
+			setTimeout(function () {
+				$('#alertDanger').fadeOut(1000);
+			}, 5000);
+
+			stopSpinner();
+		}
+	});
+    resetRequestFormFields();
+	resetCaptcha();
+}
+
+function SubmitContactAdmission() {
+
+    startSpinner();
+
+    var name = document.getElementById("contactNameInputId").value;
+    /* var email = document.getElementById("contactEmailInputId").value;*/
+    var emailInput = document.getElementById("contactEmailInputId");
+    var email = emailInput.value.trim();
+    var phoneNumber = document.getElementById("contactPhoneNumberInputId").value;
+    var message = document.getElementById("contactMessageInputId").value;
+    var sender = document.getElementById("contactSenderInputId").value;
+
+    //var IsUndergrad = document.getElementById("contactIsUnderGraduateInputId").value;
+    //var IsPostgrad = document.getElementById("contactIsGraduateInputId").value;
+
+    if (!emailInput.checkValidity()) {
+
+        emailInput.reportValidity();
+
+        stopSpinner();
+
+        return;
+    }
+    var studentStatus = document.querySelector('input[name="inlineRadioOptions"]:checked');
+
+    var IsUndergrad = false;
+    var IsPostgrad = false;
+
+    if (studentStatus) {
+        if (studentStatus.id === "contactIsUnderGraduateInputId") {
+            IsUndergrad = true;
+        } else if (studentStatus.id === "contactIsGraduateInputId") {
+            IsPostgrad = true;
+        }
+    }
+
+    // var grecaptcharesponse = document.getElementById('g-recaptcha-response') != null ? document.getElementById('g-recaptcha-response').value : "";
+    var grecaptcharesponse = grecaptcha.getResponse();
+    alert(grecaptcharesponse);
+    if (name == "" || email == "" || phoneNumber == "" || message == "" || grecaptcharesponse=="") {
+        $('#errorMessage').html("Please fill all data!");
+        $('#alertDanger').fadeIn(1000);
+        setTimeout(function () {
+            $('#alertDanger').fadeOut(1000);
+        }, 5000);
+
+        stopSpinner();
+
+     
+
+        return;
+    }
+
+    var request = {
+        Subject: "",
+        Name: name,
+        Email: email,
+        Message: message,
+        PhoneNumber: phoneNumber,
+        School: "",
+        FacultyParameter: null,
+        IdCampus: 0,
+        IdProgram: null,
+        IsUndergrad: IsUndergrad,
+        IsPostgrad: IsPostgrad,
+        SenderType: sender,
+        GreCaptchaResponse: grecaptcharesponse
+    };
+
+
+    $.ajax({
+        url: '/BAUContact/SendByMail',
+        type: 'POST',
+        contentType: 'application/json',
+        dataType: 'json',
+        data: JSON.stringify(request), 
+        success: function (result) {
+           
+         
+        
+            if (!result.success) {
+
+                $('#alertDanger').fadeIn(1000);
+                setTimeout(function () {
+                    $('#alertDanger').fadeOut(1000);
+                }, 5000);
+            }
+            else {
+                
+                // Show success message
+                $('#successMessage').fadeIn(1000);  // Fade in over 1 second
+
+                // Optional: initialize bootstrap alert if you want dismissible behavior
+                new bootstrap.Alert(document.getElementById('successMessage'));
+
+                // Fade out after 5 seconds
+                setTimeout(function () {
+                    $('#successMessage').fadeOut(3000); // Fade out over 3 seconds
+                }, 5000);
+            }
+
+            stopSpinner();
+        },
+        failure: function (response) {
+           
+  
+            $('#alertDanger').fadeIn(1000);
+            setTimeout(function () {
+                $('#alertDanger').fadeOut(1000);
+            }, 5000);
+
+            stopSpinner();
+        },
+        error: function (xhr, status, error) {
+        console.error("Error:", status, error);
+        console.log(xhr);
+         
+
+            $('#alertDanger').fadeIn(1000);
+            setTimeout(function () {
+                $('#alertDanger').fadeOut(1000);
+            }, 5000);
+
+            stopSpinner();
+        }
+    });
+
+    resetRequestFormFields();
+    resetCaptcha();
+}
+function resetRequestFormFields() {
+    // Clear text inputs
+    $('#contactNameInputId, #contactEmailInputId, #contactPhoneNumberInputId').val('');
+
+    // Clear textarea
+    $('#contactMessageInputId').val('');
+
+    // Clear radio buttons
+    $('input[name="inlineRadioOptions"]').prop('checked', false);
+
+    // Reset reCAPTCHA
+    resetCaptcha();
+
+    // Optional: hide alerts
+    $('#alertDanger').hide();
+    $('#successMessage').hide();
+}
+function SubmitContact() {
+    startSpinner();
+
+    var name = document.getElementById("contactNameInputId").value;
+    var emailInput = document.getElementById("contactEmailInputId");
+    var email = emailInput.value.trim();
+    var phoneNumber = document.getElementById("contactPhoneNumberInputId").value;
+    var message = document.getElementById("contactMessageInputId").value;
+    var sender = document.getElementById("contactSenderInputId").value;
+
+    var grecaptcharesponse = document.getElementById('g-recaptcha-response') != null ? document.getElementById('g-recaptcha-response').value : "";
+    if (!emailInput.checkValidity()) {
+
+        emailInput.reportValidity();
+
+        stopSpinner();
+
+        return;
+    }
+    if (name == "" || email == "" || phoneNumber == "" || message == "") {
+        $('#errorMessage').html("Please fill all data!");
+        $('#alertDanger').fadeIn(1000);
+        setTimeout(function () {
+            $('#alertDanger').fadeOut(1000);
+        }, 5000);
+
+        stopSpinner();
+
+
+        return;
+    }
+
+    var request = {
+        Subject: "",
+        Name: name,
+        Email: email,
+        Message: message,
+        PhoneNumber: phoneNumber,
+        School: "",
+        FacultyParameter: null,
+        IdCampus: 0,
+        IdProgram: null,
+        IsUndergrad: false,
+        IsPostgrad: false,
+        SenderType: sender,
+        GreCaptchaResponse: grecaptcharesponse
+    };
+
+    console.log(request);
+
+    $.ajax({
+        url: '/BAUContact/SendByMail',
+        type: 'POST',
+        contentType: 'application/json',
+        dataType: 'json',
+        data: JSON.stringify(request),
+        success: function (result) {
+
+            if (!result.success) {
+                $('#alertDanger').fadeIn(1000);
+                setTimeout(function () {
+                    $('#alertDanger').fadeOut(1000);
+                }, 5000);
+            }
+            else {
+                var alertList = document.querySelectorAll('#successMessage')
+                alertList.forEach(function (alert) {
+                    $('#successMessage').show();
+                    new bootstrap.Alert(alert)
+                })
+
+                setTimeout(function () {
+                    $('#successMessage').fadeOut(3000);
+                }, 5000);
+            }
+
+            stopSpinner();
+        },
+        failure: function (response) {
+            $('#alertDanger').fadeIn(1000);
+            setTimeout(function () {
+                $('#alertDanger').fadeOut(1000);
+            }, 5000);
+
+            stopSpinner();
+        },
+        error: function (response) {
+            $('#alertDanger').fadeIn(1000);
+            setTimeout(function () {
+                $('#alertDanger').fadeOut(1000);
+            }, 5000);
+
+            stopSpinner();
+        }
+    });
+    resetRequestFormFields();
+    resetCaptcha();
+}
+
+function SubmitContactAskADietitian() {
+    startSpinner();
+
+    var name = document.getElementById("contactNameInputId").value;
+    var emailInput = document.getElementById("contactEmailInputId");
+    var email = emailInput.value.trim();
+    var subject = document.getElementById("contactSubjectInputId").value;
+    var message = document.getElementById("contactMessageInputId").value;
+    var sender = document.getElementById("contactSenderInputId").value;
+
+    var grecaptcharesponse = document.getElementById('g-recaptcha-response') != null ? document.getElementById('g-recaptcha-response').value : "";
+    if (!emailInput.checkValidity()) {
+
+        emailInput.reportValidity();
+
+        stopSpinner();
+
+        return;
+    }
+    if (name == "" || email == "" || subject == "" || message == "") {
+        $('#errorMessage').html("Please fill all data!");
+        $('#alertDanger').fadeIn(1000);
+        setTimeout(function () {
+            $('#alertDanger').fadeOut(1000);
+        }, 5000);
+
+        stopSpinner();
+
+
+
+        return;
+    }
+
+    var request = {
+        Subject: subject,
+        Name: name,
+        Email: email,
+        Message: message,
+        PhoneNumber: null,
+        School: null,
+        FacultyParameter: null,
+        IdCampus: 0,
+        IdProgram: null,
+        IsUndergrad: false,
+        IsPostgrad: false,
+        SenderType: sender,
+        GreCaptchaResponse: grecaptcharesponse
+    };
+
+    console.log(request);
+
+    $.ajax({
+        url: '/BAUContact/SendByMail',
+        type: 'POST',
+        contentType: 'application/json',
+        dataType: 'json',
+        data: JSON.stringify(request), 
+        success: function (result) {
+            if (!result.success) {
+                $('#alertDanger').fadeIn(1000);
+                setTimeout(function () {
+                    $('#alertDanger').fadeOut(1000);
+                }, 5000);
+            }
+            else {
+                var alertList = document.querySelectorAll('#successMessage')
+                alertList.forEach(function (alert) {
+                    $('#successMessage').show();
+                    new bootstrap.Alert(alert)
+                })
+
+                setTimeout(function () {
+                    $('#successMessage').fadeOut(3000);
+                }, 5000);
+            }
+
+            stopSpinner();
+        },
+        failure: function (response) {
+            $('#alertDanger').fadeIn(1000);
+            setTimeout(function () {
+                $('#alertDanger').fadeOut(1000);
+            }, 5000);
+
+            stopSpinner();
+        },
+        error: function (response) {
+            $('#alertDanger').fadeIn(1000);
+            setTimeout(function () {
+                $('#alertDanger').fadeOut(1000);
+            }, 5000);
+
+            stopSpinner();
+        }
+    });
+    resetRequestFormFields();
+    resetCaptcha();
+}
+
+function SubmitContactMediaCenter() {
+    startSpinner();
+
+    var name = document.getElementById("contactNameInputId").value;
+    var emailInput = document.getElementById("contactEmailInputId");
+    var email = emailInput.value.trim();
+    var phoneNumber = document.getElementById("contactPhoneNumberInputId").value;
+    var message = document.getElementById("contactMessageInputId").value;
+    var sender = document.getElementById("contactSenderInputId").value;
+
+    var grecaptcharesponse = document.getElementById('g-recaptcha-response') != null ? document.getElementById('g-recaptcha-response').value : "";
+    if (!emailInput.checkValidity()) {
+
+        emailInput.reportValidity();
+
+        stopSpinner();
+
+        return;
+    }
+    if (name == "" || email == "" || phoneNumber == "" || message == "") {
+        $('#errorMessage').html("Please fill all data!");
+        $('#alertDanger').fadeIn(1000);
+        setTimeout(function () {
+            $('#alertDanger').fadeOut(1000);
+        }, 5000);
+
+        stopSpinner();
+
+        resetCaptcha();
+
+        return;
+    }
+
+    var request = {
+        Subject: null,
+        Name: name,
+        Email: email,
+        Message: message,
+        PhoneNumber: phoneNumber,
+        School: null,
+        FacultyParameter: null,
+        IdCampus: 0,
+        IdProgram: null,
+        IsUndergrad: false,
+        IsPostgrad: false,
+        SenderType: sender,
+        GreCaptchaResponse: grecaptcharesponse
+    };
+
+    console.log(request);
+
+    $.ajax({
+        url: '/BAUContact/SendByMail',
+        type: 'POST',
+        async: false,
+        dataType: 'json',
+        data: request,
+        success: function (result) {
+            console.log("success");
+            console.log(result);
+
+            if (!result.success) {
+                $('#alertDanger').fadeIn(1000);
+                setTimeout(function () {
+                    $('#alertDanger').fadeOut(1000);
+                }, 5000);
+            }
+            else {
+                var alertList = document.querySelectorAll('#successMessage')
+                alertList.forEach(function (alert) {
+                    $('#successMessage').show();
+                    new bootstrap.Alert(alert)
+                })
+
+                setTimeout(function () {
+                    $('#successMessage').fadeOut(3000);
+                }, 5000);
+            }
+
+            stopSpinner();
+        },
+        failure: function (response) {
+            $('#alertDanger').fadeIn(1000);
+            setTimeout(function () {
+                $('#alertDanger').fadeOut(1000);
+            }, 5000);
+
+            stopSpinner();
+        },
+        error: function (response) {
+            $('#alertDanger').fadeIn(1000);
+            setTimeout(function () {
+                $('#alertDanger').fadeOut(1000);
+            }, 5000);
+
+            stopSpinner();
+        }
+    });
+    resetRequestFormFields();
+    resetCaptcha();
+}
+
+function SubmitContactMediaCenter2() {
+    startSpinner();
+
+    var name = document.getElementById("contactNameInputId").value;
+    var emailInput = document.getElementById("contactEmailInputId");
+    var email = emailInput.value.trim();
+    var subject = document.getElementById("contactSubjectInputId").value;
+    var message = document.getElementById("contactMessageInputId").value;
+    var sender = document.getElementById("contactSenderInputId").value;
+
+    var grecaptcharesponse = document.getElementById('g-recaptcha-response') != null ? document.getElementById('g-recaptcha-response').value : "";
+
+    if (name == "" || email == "" || subject == "" || message == "") {
+        $('#errorMessage').html("Please fill all data!");
+        $('#alertDanger').fadeIn(1000);
+        setTimeout(function () {
+            $('#alertDanger').fadeOut(1000);
+        }, 5000);
+
+        stopSpinner();
+
+        resetCaptcha();
+
+        return;
+    }
+
+    var request = {
+        Subject: subject,
+        Name: name,
+        Email: email,
+        Message: message,
+        PhoneNumber: null,
+        School: null,
+        FacultyParameter: null,
+        IdCampus: 0,
+        IdProgram: null,
+        IsUndergrad: false,
+        IsPostgrad: false,
+        SenderType: sender,
+        GreCaptchaResponse: grecaptcharesponse
+    };
+
+    console.log(request);
+
+    $.ajax({
+        url: '/BAUContact/SendByMail',
+        type: 'POST',
+        contentType: 'application/json',
+        dataType: 'json',
+        data: JSON.stringify(request), 
+        success: function (result) {
+            console.log("success");
+            console.log(result);
+
+            if (!result.success) {
+                $('#alertDanger').fadeIn(1000);
+                setTimeout(function () {
+                    $('#alertDanger').fadeOut(1000);
+                }, 5000);
+            }
+            else {
+                var alertList = document.querySelectorAll('#successMessage')
+                alertList.forEach(function (alert) {
+                    $('#successMessage').show();
+                    new bootstrap.Alert(alert)
+                })
+
+                setTimeout(function () {
+                    $('#successMessage').fadeOut(3000);
+                }, 5000);
+            }
+
+            stopSpinner();
+        },
+        failure: function (response) {
+            console.log("failure");
+            console.log(response);
+            $('#alertDanger').fadeIn(1000);
+            setTimeout(function () {
+                $('#alertDanger').fadeOut(1000);
+            }, 5000);
+
+            stopSpinner();
+        },
+        error: function (response) {
+            $('#alertDanger').fadeIn(1000);
+            setTimeout(function () {
+                $('#alertDanger').fadeOut(1000);
+            }, 5000);
+
+            stopSpinner();
+        }
+    });
+    resetRequestFormFields();
+    resetCaptcha();
+}
+
+function SubmitContactCECCenter() {
+    startSpinner();
+
+    var name = document.getElementById("contactNameInputId").value;
+    var emailInput = document.getElementById("contactEmailInputId");
+    var email = emailInput.value.trim();
+    var phoneNumber = document.getElementById("contactPhoneNumberInputId").value;
+    var message = document.getElementById("contactMessageInputId").value;
+    var sender = document.getElementById("contactSenderInputId").value;
+
+    var grecaptcharesponse = document.getElementById('g-recaptcha-response') != null ? document.getElementById('g-recaptcha-response').value : "";
+    if (!emailInput.checkValidity()) {
+
+        emailInput.reportValidity();
+
+        stopSpinner();
+
+        return;
+    }
+    if (name == "" || email == "" || phoneNumber == "" || message == "") {
+        $('#errorMessage').html("Please fill all data!");
+        $('#alertDanger').fadeIn(1000);
+        setTimeout(function () {
+            $('#alertDanger').fadeOut(1000);
+        }, 5000);
+
+        stopSpinner();
+
+        resetCaptcha();
+
+        return;
+    }
+
+    var request = {
+        Subject: null,
+        Name: name,
+        Email: email,
+        Message: message,
+        PhoneNumber: phoneNumber,
+        School: null,
+        FacultyParameter: null,
+        IdCampus: 0,
+        IdProgram: null,
+        IsUndergrad: false,
+        IsPostgrad: false,
+        SenderType: sender,
+        GreCaptchaResponse: grecaptcharesponse
+    };
+
+    console.log(request);
+
+    $.ajax({
+        url: '/BAUContact/SendByMail',
+        type: 'POST',
+        async: false,
+        dataType: 'json',
+        data: request,
+        success: function (result) {
+            console.log("success");
+            console.log(result);
+
+            if (!result.success) {
+                $('#alertDanger').fadeIn(1000);
+                setTimeout(function () {
+                    $('#alertDanger').fadeOut(1000);
+                }, 5000);
+            }
+            else {
+                var alertList = document.querySelectorAll('#successMessage')
+                alertList.forEach(function (alert) {
+                    $('#successMessage').show();
+                    new bootstrap.Alert(alert)
+                })
+
+                setTimeout(function () {
+                    $('#successMessage').fadeOut(3000);
+                }, 5000);
+            }
+
+            stopSpinner();
+        },
+        failure: function (response) {
+            $('#alertDanger').fadeIn(1000);
+            setTimeout(function () {
+                $('#alertDanger').fadeOut(1000);
+            }, 5000);
+
+            stopSpinner();
+        },
+        error: function (response) {
+            $('#alertDanger').fadeIn(1000);
+            setTimeout(function () {
+                $('#alertDanger').fadeOut(1000);
+            }, 5000);
+
+            stopSpinner();
+        }
+    });
+    resetRequestFormFields();
+    resetCaptcha();
+}

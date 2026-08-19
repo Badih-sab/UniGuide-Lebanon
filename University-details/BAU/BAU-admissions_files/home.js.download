@@ -1,0 +1,210 @@
+﻿
+_homecustom = new function () {
+
+
+
+
+    this.customautocomplete = function (urlinitial) {
+
+        var url = urlinitial + "SearchProgramAutocomplete";
+        var campuses = "";
+
+        $("#course").autocomplete({
+           
+            source: function (request, response) {
+                var d = new Date();
+                var number = d.getTime()
+                
+                //campuses = $("#campuseschk").text();
+
+               
+                
+                
+                var url = urlinitial + "SearchProgramAutocomplete/" + request.term + "/"  + number ;
+
+                //  var url = urlinitial + "SearchProgramAutocomplete/" + request.term + "/" + type  + "/" + campuses + "/" + number;
+                var progamsList = new Array();
+               
+                $.ajax({
+
+                    async: false, cache: false,
+                    url: url,
+                    //type: "POST",
+                    dataType: "json",
+                    //data: {"Prefix": request.term, "type": request.term },
+                    success: function (data) {
+                        for (var i = 0; i < data.length ; i++) {
+
+                            progamsList[i] = { value: data[i].ProgramName, label: data[i].ProgramName, level: data[i].Level, url: data[i].URL, campus: data[i].Campus };
+                        }
+                    }
+                });
+
+                response(progamsList);
+
+                if ("ga" in window) {
+                    var textInput = $("#course").val();
+                    tracker = ga.getAll()[0];
+                    if (tracker)
+                        tracker.send('event', 'Home Page Major Search Keyword', 'Input', textInput);
+
+                }
+            },
+
+            select: function (event, ui) {
+                $('.majorinput').val(ui.item.label);
+
+                $('.majorinput').prop("disabled", true)
+
+
+                if ("ga" in window) {
+                    tracker = ga.getAll()[0];
+                    if (tracker)
+                        tracker.send('event', 'Home Page Major', 'Select', ui.item.url);
+
+                }
+
+
+                window.location = ui.item.url;
+                e.preventDefault();
+                return false;
+
+                //$(this).parent().append("<span>" + newTag + "<a href=\"#\">[x]</a> </span>");
+                //event.preventDefault();
+
+
+            },
+            html: true,
+            minLength: 3
+        }).data("ui-autocomplete")._renderItem = function (ul, item) {
+      
+         
+            var term = this.term,
+              regex = new RegExp("\\S*" + $.ui.autocomplete.escapeRegex(term) + "\\S*", "gi"),
+              label = "<i class='fa fa-check g-mr-10 btn-bau-primary-light'></i>" + item.label.replace(regex, '<b style="color:#003571;">$&</b>'),
+              label1 = label + " <i>(<small>" + item.level + "</small>) -&nbsp;</i><i class='fa fa-map-marker btn-bau-primary-light'></i><small>&nbsp;" + item.campus.slice(0, -2) + "</small>";
+            $link = $("<a style='color:#222222!important'></a>").html(label1);
+           
+            return $("<li></li>").append($link).appendTo(ul);
+        }
+    }
+
+
+
+    this.initialize = function () {
+     
+        $.HSCore.components.HSCarousel.init('.news-js-carousel');
+        $.HSCore.components.HSCarousel.init('.js-carousel-faculties');
+        $.HSCore.components.HSCarousel.init('.mainbanner-js-carousel');
+        $.HSCore.components.HSCarousel.init('.home-spotlight-js-carousel');
+        $.HSCore.components.HSCarousel.init('.js-carousel-testimonial');
+
+
+        $('.home-spotlight-js-carousel').slick('setOption', 'responsive', [{
+            breakpoint: 1200,
+            settings: {
+                slidesToShow: 5
+            }
+        }, {
+            breakpoint: 900,
+            settings: {
+                slidesToShow: 3
+            }
+        }, {
+            breakpoint: 650,
+            settings: {
+                slidesToShow: 2
+            }
+
+        },
+        , {
+            breakpoint: 400,
+            settings: {
+                slidesToShow: 1
+            }
+        },
+
+        {
+            breakpoint: 250,
+            settings: {
+                slidesToShow: 1
+            }
+        }], true);
+
+        $('.js-carousel-faculties').slick('setOption', 'responsive', [{
+            breakpoint: 1200,
+            settings: {
+                slidesToShow: 6
+            }
+        }, {
+            breakpoint: 900,
+            settings: {
+                slidesToShow: 4
+            }
+        }, {
+            breakpoint: 650,
+            settings: {
+                slidesToShow: 3
+            }
+        }, {
+            breakpoint: 325,
+            settings: {
+                slidesToShow: 2
+            }
+        }], true)
+
+
+
+
+        $('.news-js-carousel').slick('setOption', 'responsive', [{
+            breakpoint: 1200,
+            settings: {
+                slidesToShow: 3
+            }
+        }, {
+            breakpoint: 900,
+            settings: {
+                slidesToShow: 3
+            }
+        }, {
+            breakpoint: 750,
+            settings: {
+                slidesToShow: 1
+            }
+        }, {
+            breakpoint: 250,
+            settings: {
+                slidesToShow: 1
+            }
+        }], true);
+
+        $('.js-carousel-faculties').slick('setOption', 'responsive', [{
+            breakpoint: 1200,
+            settings: {
+                slidesToShow: 6
+            }
+        }, {
+            breakpoint: 900,
+            settings: {
+                slidesToShow: 4
+            }
+        }, {
+            breakpoint: 650,
+            settings: {
+                slidesToShow: 3
+            }
+        }, {
+            breakpoint: 325,
+            settings: {
+                slidesToShow: 2
+            }
+        }], true)
+    }
+
+
+
+}
+
+
+
+

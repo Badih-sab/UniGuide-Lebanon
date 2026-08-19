@@ -1,0 +1,332 @@
+BODY {
+	margin-top : 0px;
+	margin-bottom : 0px;
+	margin-left : 0px;
+	margin-right : 0px;
+	font-family : Arial, Helvetica, sans-serif;
+	font-size : 11px;
+	color : #FFFFFF;
+}
+
+
+TD { 
+	font-family : Arial, Helvetica, sans-serif;
+	font-size : 11px;
+	color : #022846;
+}	
+
+P {
+	font-family : Arial, Helvetica, sans-serif;
+	font-size : 11px;
+	text-align : left;
+}
+
+a:hover  { 
+	color:#FFCC33; 
+}
+			 
+a  { 
+	font-family:Arial, Helvetica, sans-serif; 
+  	font-size:11px; 
+  	color:#005CA5;
+  	text-decoration: none;
+}
+
+.speciallink  { 
+	font-family:Arial, Helvetica, sans-serif; 
+  	font-size:11px; 
+  	color:#022846;
+  	text-decoration: none;
+	
+}
+
+.speciallinkarabic  { 
+	font-family: Traditional Arabic; 
+  	font-size:14px; 
+  	color:#022846;
+	text-decoration: none;
+}
+
+.news1  { 
+	color:#005CA5;
+}
+
+.print  { 
+	color:#ffffff;
+}
+
+.news2  { 
+  	color:#022846;
+}
+
+.MenuImp  { 
+  	font-family: Geneva, Arial, Helvetica, sans-serif;
+	font-style:italic;
+	font-size:11px;
+	color:#ffcc33;
+	font-weight:bold;
+}
+
+.link-small { 
+	color : #005CA5;
+	font-size: 12px;
+}	
+					
+.textlt { 
+	color : #FFCC33;
+	font-size: 12px;
+}
+
+.bg1 {
+background-color:#005CA5;
+}
+
+
+.bg2 {
+background-color:#4A8BBF;
+}
+
+.bg3 {
+background-color:#5791C0;
+}
+
+.bg4 {
+background-color:#689CC6;
+}
+
+.bg5 {
+background-color:#B3CDE2;
+}
+
+.bg6 {
+background-color:#E4ECF4;
+}
+
+.bgSep {
+background-color:#E4ECF4;
+border-bottom: 1px #3399cc dashed;
+}
+
+
+.bg-title  {
+	font-family : Arial, Helvetica, sans-serif;
+	font-size : 11px;
+	font-weight:bold;
+	height: 18px;
+	color:#022846;
+	background-color:#FFCC33;
+	}
+
+.bg-title-hover  {
+	font-family : Arial, Helvetica, sans-serif;
+	font-size : 11px;
+	font-weight:bold;
+	color: #FFFFFF;
+	height: 18px;
+	background-color: #005CA5;
+	}	
+	
+.menutitle1  {
+	font-family : Arial, Helvetica, sans-serif;
+	font-size : 11px;
+	font-weight:bold;
+	color:#022846;
+	}
+	
+.subtitle1  {
+	font-family : Arial, Helvetica, sans-serif;
+	font-size : 11px;
+	font-weight:bold;
+	background-color: #CCCCCC;
+	color:#023C64;
+	}	
+
+.menutitle2  {
+	font-family : Arial, Helvetica, sans-serif;
+	font-size : 11px;
+	color:#022846;
+	}
+
+	
+.field  {
+	font-family : Arial, Helvetica, sans-serif;	
+	color : #000000;
+	font-size : 11px;
+	border : 1px solid #000000;
+	
+}
+
+.inputSmallFont
+{
+
+	font-family : Arial, Helvetica, sans-serif;	
+	font-size : 11px;
+	
+
+}
+
+.top {
+	font-family: Arial, Helvetica, sans-serif; 
+	font-size: 11px; 
+	font-weight: bold; 
+	color: #FFFFFF; 
+}
+
+.text { 
+	font-size: 10px; 
+	color : #005CA5;
+}
+
+.text-small { 
+	color : #ffffff;
+	font-size: 11px;
+}			
+
+a.sublinks  { 
+	font-family:Arial, Helvetica, sans-serif; 
+  	font-size:12px; 
+	font-weight: bold;
+  	color:#ffffff;
+  	text-decoration: none;
+}
+
+a.sublinks-small  { 
+	font-family:Arial, Helvetica, sans-serif; 
+  	font-size:12px; 
+	font-weight: bold;
+  	color:#ffffff;
+  	text-decoration: none;
+}
+
+input:disabled
+{
+background-color:#eeeeee;
+}
+input
+{
+background-color:#ffffff;
+}
+
+.COMBO { font-family: verdana; font-size: 9px;}
+.TEXTBOX { font-family: verdana; font-size: 9px; }
+.faculty {color: #cc0000;}
+.office {color: #000066;}
+.arabic{ font-family: Arial, Helvetica, sans-serif;  font-size: 20px; font-weight:800; }
+a.menuItem { color: #FFFFFF; font-family: Verdana; font-size: 10px; font-variant: normal; text-decoration: none; }
+a.menuItemSelected { color: #CC0000; font-family: Verdana; font-size: 10px; font-variant: normal; text-decoration: none}
+.arabic{ font-size: 15px; font-weight:800}
+.bgmenucolordark { background-color: #3677A9; }
+.bookmarks { list-style-image: url(../images/bullet.gif)}
+.newsbookmarks { list-style-image: url(../images/bullet2.gif)}
+.newsbookmarks1 { list-style-image: url(../images/bullet3.gif)}
+.albabullet { list-style-image: url(../images/ALBA/bullet.jpg); vertical-align:bottom;  font-family: Arial, Helvetica, sans-serif;  font-size:12px; font-weight:bolder; color: #005CA5;}
+.bgmenucolorlight {
+	background-color: #B3CDE2; color: #ffffff; text-transform: capitalize; 
+	}
+.bgmenucolordark {
+	background-color: #3677A9;  color: #ffffff; text-transform: capitalize; 
+	}
+.divHidden {
+display:none;
+}
+
+.withborder{
+border-color: #022846;
+border-style: solid;
+border-width: 1px;
+padding: 2px;
+}
+
+.withborder1{
+border-color: #5791C0;
+background-color: #E4ECF4;
+border-style: dashed;
+border-width: 1px;
+padding: 2px;
+}
+
+.withborder2{
+border-color: #4A8BBF;
+background-color: #B3CDE2;
+border-style: dashed;
+border-width: 1px;
+}
+
+.career1 {
+background-color:#448ccb;
+color: #ffffff;
+}
+
+
+.career2menu {
+background-color: #efefef;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+}
+
+.career2 {
+background-color: #efefef;
+}
+
+
+.career3menu {
+background-color:#e8f7fd;
+}
+
+.career3 {
+background-color:#e8f7fd;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+}
+
+.careertable {
+border-color: #aac2cb;
+}
+
+.theo-background {
+
+background-image: url(../images/theology/theology-bgrnd.jpg);
+background-repeat: no-repeat;
+background-position:center;
+
+}
+
+.AATHE-background {
+
+background-image: url(../images/AATHE/bkgrd.jpg);
+background-repeat: repeat-x;
+background-position:top;
+
+}
+
+
+.MCAT-background {
+
+background-image: url(../images/MCAT/bkgrd.jpg);
+background-repeat: no-repeat;
+background-position:center;
+
+}
+
+.GIS-background {
+
+background-image: url(../awms/uploadedImages/Information_about/Faculties,_Centers_&_Institutes/GIS/background.jpg);
+background-repeat: no-repeat;
+display:block;
+background-position:center;
+
+}
+
+.lblMainNews { 
+  	color:#022846;
+	font-weight:bold;
+}
+.maintitle
+{
+   color:#ffffff;
+   font-size:23px;
+}
+
+.styled-select{
+   width: 190px;
+   
+   }
+

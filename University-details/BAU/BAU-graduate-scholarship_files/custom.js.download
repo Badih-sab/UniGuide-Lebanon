@@ -1,0 +1,74 @@
+$(document).on('ready', function () {
+    try {
+        // initialization of go to
+        $.HSCore.components.HSGoTo.init('.js-go-to');
+
+        // initialization of popups
+        $.HSCore.components.HSPopup.init('.js-fancybox');
+
+        // initialization of HSDropdown component
+        $.HSCore.components.HSDropdown.init($('[data-dropdown-target]'), {
+            afterOpen: function () {
+                $(this).find('input[type="search"]').focus();
+            }
+        });
+
+        // initialization of HSScrollBar component
+        $.HSCore.components.HSScrollBar.init($('.js-scrollbar'));
+
+        // initialization of tabs
+        //$.HSCore.components.HSTabs.init('[data-tabs-mobile-type]');
+
+        // initialization of masonry
+        $('.masonry-grid').imagesLoaded().then(function () {
+            $('.masonry-grid').masonry({
+                columnWidth: '.masonry-grid-sizer',
+                itemSelector: '.masonry-grid-item',
+                percentPosition: true
+            });
+        });
+
+        // initialization of popups
+        $.HSCore.components.HSPopup.init('.js-fancybox', {
+            transitionEffect: false
+        });
+
+        // initialization of carousel
+ /*       $.HSCore.components.HSCarousel.init('.js-carousel');*/
+
+        const $carousel = $('.js-carousel');
+
+        $carousel.slick({
+            slidesToShow: 3
+        });
+
+        // Wait until initialized
+        $carousel.on('init', function () {
+            $carousel.slick('setOption', 'autoplay', true, true);
+        });
+
+        // initialization of sidebar navigation component
+        $.HSCore.components.HSSideNav.init('.js-side-nav');
+    }
+    catch(e) {
+    }
+});
+
+$(window).on('load', function () {
+    // initialization of header
+    $.HSCore.components.HSHeader.init($('#js-header'));
+    $.HSCore.helpers.HSHamburgers.init('.hamburger');
+
+    // initialization of HSMegaMenu component
+    $('.js-mega-menu').HSMegaMenu();
+});
+
+$(window).on('resize', function () {
+    setTimeout(function () {
+        try {
+            $.HSCore.components.HSTabs.init('[data-tabs-mobile-type]');
+        }
+        catch (e) {
+        }
+    }, 200);
+});

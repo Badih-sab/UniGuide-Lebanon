@@ -1,0 +1,119 @@
+
+if( ( $('body').hasClass('fold-programs') && !$('body').hasClass('pg-index') ) || $('body').hasClass('tabsPage') ){
+		
+	function calltab(tabno) {
+		//Check if the active tab is being called
+		if( $('#tab'+tabno).hasClass('activeTab') ){
+			//do nothing
+		} else {
+			$('.tabWrap').hide().removeClass('activeTab');
+			$('#tabs a').removeClass('activeTabTitle');
+
+			$('#tab'+tabno).fadeIn(300).addClass('activeTab');
+			$('#tabLink'+tabno).addClass('activeTabTitle');
+		}
+	}
+	
+	function loadtabs() {
+		$('.extraTabTitle').removeClass('extraTabTitle');
+		$('#moreTabs').hide();
+	}
+	
+}
+
+
+$(document).ready(function(){
+	
+	$("body").addClass("jsEnabled");
+
+
+
+	$('#nav > ul > li').each(function() {
+		if( $(this).children().length > 1 ){
+			$(this).children('a').append('<i></i>').addClass('togItem').attr('href', '#');
+		}
+	});
+	
+	$('#nav > ul > li > a.togItem').click(function(e) {
+		$(this).toggleClass('togOpen');
+		$(this).siblings('ul').toggle(200);
+		
+		e.preventDefault();
+	});
+	
+	$('#headBtnSearch').click(function(e) {
+		$('#searchArea').toggle(100);
+		
+		e.preventDefault();
+	});
+	
+	
+	
+	if( ( $('body').hasClass('fold-programs') && !$('body').hasClass('pg-index') ) || $('body').hasClass('tabsPage') ){
+		
+		
+		$('<div id="tabs" class="tabs"></div>').insertBefore('#content h2:eq(0)');
+
+		var htwos = $('#content h2').length;
+
+		//Wrapping all content between <h2>s into divs
+		//Grouping tab titles & appending href for click events
+		for (k=0; k<htwos; k++) {
+			$('#content h2:eq('+k+')').nextUntil('h2').addBack().wrapAll('<div id="tab'+k+'" class="tabWrap"><\/div>');
+		}
+		
+		$('.tabWrap h2').each(function(idx) {
+			$('#tabs').append('<a id="tabLink'+idx+'" href="javascript:calltab('+idx+');">'+ $(this).text() +'</a>');
+		});
+		
+
+		$('.tabWrap').hide();
+		$('#tab0').show().addClass('activeTab');
+		$('#tabs a:eq(0)').addClass('activeTabTitle');
+		
+		if( k > 3 ){
+			$('#tabs a:gt(2)').addClass('extraTabTitle');
+			$('#tabs').append('<a id="moreTabs" class="moreTabs" href="javascript:loadtabs();">More&hellip;</a>');
+		}
+
+	}
+
+//	if( $('body').hasClass('fold-programs') ){
+
+		//Ajax - Show course description
+		$(".crnlink").click(function(e){
+			var link_url = $(this).attr('href');
+			e.preventDefault(); 
+			$.get( link_url, function( data ) {
+				var $load_data=jQuery('#content', $(data));
+				$.colorbox({inline:true, href:$load_data.html(), width:"90%", reposition:true, maxWidth:"650px", opacity:0.7 });
+			} ).fail(function() { alert('File not Found'); });;
+		});
+
+//	}
+
+	if( $('body').hasClass('pg-key_to_course_listings') ){
+		
+		$('#nav a.here:contains("Browse All Courses")').removeClass('here');
+
+	}
+
+});
+
+
+$(window).resize(function(){
+	
+	if( $('body').hasClass('fold-programs') ){
+		
+		$screenWidth = $(window).width();
+		if( $screenWidth < 722 ){
+			$colorboxWidth = $screenWidth * 0.9;
+		} else {
+			$colorboxWidth = 650;
+		}
+		
+		$.colorbox.resize({width:$colorboxWidth});
+
+	}
+
+});

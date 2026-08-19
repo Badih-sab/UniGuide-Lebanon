@@ -1,0 +1,58 @@
+﻿_searchManager = new function () {
+
+    this.search = function (url) {
+
+        $('.search').submit(function (event) {
+
+            event.preventDefault();
+
+            var searchval = $($(this).find('.search-input')).val();
+            if ($.trim(searchval).length > 0) {
+
+
+                window.location.href = url + 'Search-Results?keyword=' + searchval;
+            } else {
+                return false;
+            }
+        });
+
+        $('.searchMobileForm').submit(function (event) {
+
+            event.preventDefault();
+
+            var searchval = $($(this).find('.searchMobile')).val();
+            if ($.trim(searchval).length > 0) {
+
+
+                window.location.href = url + 'Search-Results?keyword=' + searchval;
+            } else {
+                return false;
+            }
+        });
+
+        $('.searchIcon').click(function (event) {
+
+            event.preventDefault();
+          
+            var searchval = $($('.searchMobileForm').find('.searchMobile')).val();
+            if ($.trim(searchval).length > 0) {
+
+
+                window.location.href = url + 'Search-Results?keyword=' + searchval;
+            } else {
+                return false;
+            }
+        });
+        //$('.btnsearch').click(function () {
+
+
+
+        //});
+
+
+
+    }
+
+
+
+}

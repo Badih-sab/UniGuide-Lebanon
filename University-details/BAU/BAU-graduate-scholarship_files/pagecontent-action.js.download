@@ -1,0 +1,229 @@
+
+$(document).ready(function () {
+    var elem = document.getElementById("nationalCollaborations");
+    if (elem != null) {
+        drawNationalCollaborationsChart();
+    }
+
+    elem = document.getElementById("internationalCollaborations");
+    if (elem != null) {
+        drawInternationalCollaborationsChart();
+    }
+});
+
+function drawNationalCollaborationsChart() {
+    var chart = Highcharts.chart('nationalCollaborations', {
+        chart: {
+            height: 600,
+            type: 'column',
+            backgroundColor: '#FFFFFF',
+            options3d: {
+                enabled: true,
+                alpha: 0,
+                beta: 15,
+                depth: 50,
+                viewDistance: 40
+            }
+        },
+        plotOptions: {
+            column: {
+                depth: 50
+            }
+        },
+        credits: {
+            enabled: false
+        },
+        exporting: {
+            enabled: false
+        },
+        title: {
+            text: 'National Collaboration Output (Scopus)',
+            style: {
+                fontSize: '15px',
+                fontFamily: 'PT Sans, sans-serif',
+                fontWeight: 'bold',
+                color: "#003571",
+            },
+        },
+        xAxis: {
+            type: 'category',
+            labels: {
+                rotation: -60,
+                style: {
+                    fontSize: '13px',
+                    fontFamily: 'PT Sans, sans-serif',
+                    color: "#003571"
+                },
+            }
+        },
+        yAxis: {
+            min: 0,
+            tickInterval: 5,
+            title: {
+                text: 'Publications',
+                style: {
+                    fontSize: '15px',
+                    fontFamily: 'PT Sans, sans-serif',
+                    fontWeight: 'bold',
+                    color: "#003571",
+                }
+            },
+            labels: {
+                style: {
+                    fontSize: '15px',
+                    fontFamily: 'PT Sans, sans-serif',
+                    color: "#003571"
+                }
+            }
+        },
+        legend: {
+            enabled: false
+        },
+        tooltip: {
+            pointFormat: '{series.name}: <b>{point.y:.0f}</b>'
+        },
+        series: [{
+            name: 'Publications',
+            color: "#003571",
+            data: [
+                ['American University of Beirut', 30],
+                ['Lebanese University', 20],
+                ['National Council for Scientific Research', 19],
+                ['Lebanese American University', 16],
+                ['Rafik Hariri University', 10],
+                ['University of Balamand', 6],
+                ['American University of Beirut Medical Center', 4],
+                ['Saint Joseph University', 4],
+                ['Lebanese Agricultural Research Institute (LARI)', 3]
+            ],
+            dataLabels: {
+                enabled: false,
+                rotation: 0,
+                color: '#003571',
+                align: 'right',
+                format: '{point.y:.0f}', // one decimal
+                y: 40, // 10 pixels down from the top
+                style: {
+                    fontSize: '15px',
+                    fontFamily: 'PT Sans, sans-serif'
+                }
+            }
+        }]
+    });
+}
+
+function drawInternationalCollaborationsChart() {
+    var chart2 = Highcharts.chart('internationalCollaborations', {
+        chart: {
+            height: 850,
+            type: 'column',
+            backgroundColor: '#FFFFFF',
+            options3d: {
+                enabled: true,
+                alpha: 0,
+                beta: 15,
+                depth: 50,
+                viewDistance: 40
+            }
+        },
+        plotOptions: {
+            column: {
+                depth: 50
+            }
+        },
+        credits: {
+            enabled: false
+        },
+        exporting: {
+            enabled: false
+        },
+        title: {
+            text: 'International Collaboration Output (Scopus)',
+            style: {
+                fontSize: '15px',
+                fontFamily: 'PT Sans, sans-serif',
+                fontWeight: 'bold',
+                color: "#003571",
+            },
+        },
+        xAxis: {
+            type: 'category',
+
+            labels: {
+                step: 1,
+                rotation: -60,
+                style: {
+                    fontSize: '13px',
+                    fontFamily: 'PT Sans, sans-serif',
+                    color: "#003571"
+                },
+            }
+        },
+        yAxis: {
+            min: 0,
+            tickPositions: [0, 10, 20, 30, 40, 60, 80, 100, 120, 140],
+            title: {
+                text: 'Publications',
+                style: {
+                    fontSize: '15px',
+                    fontFamily: 'PT Sans, sans-serif',
+                    fontWeight: 'bold',
+                    color: "#003571",
+                }
+            },
+            labels: {
+
+                style: {
+                    fontSize: '15px',
+                    fontFamily: 'PT Sans, sans-serif',
+                    color: "#003571"
+                }
+            }
+        },
+        legend: {
+            enabled: false
+        },
+        tooltip: {
+            pointFormat: '{series.name}: <b>{point.y:.0f}</b>'
+        },
+        series: [{
+
+            name: 'Publications',
+            color: "#003571",
+
+            data: [
+                ['Alexandria University', 132],
+                ['Damanhour University', 20],
+                ['Claude Bernard University Lyon 1', 18],
+                ['King Saud University', 12],
+                ['Pharos University in Alexandria', 10],
+                ['King Faisal University', 10],
+                ['Khalifa University of Science and Technology', 10],
+                ['Northeastern University', 9],
+                ['Jacobs University Bremen', 8],
+                ['University of Wolverhampton', 7],
+                ['CNRS Centre National de la Recherche Scientifique - France', 6],
+                ['University of Tokyo', 6],
+                ['University of Portsmouth', 6],
+                ['European Synchrotron Radiation Facility', 6],
+                ['Zewail City of Science and Technology', 6],
+                ['King Saud University College of Science', 4],
+                ['Umm Al Qura University', 4],
+                ['Prince Sultan University', 4],
+                ['City of Scientific Research and Technological Applications', 4]
+            ],
+            dataLabels: {
+                enabled: false,
+                rotation: 0,
+                color: '#003571',
+                align: 'right',
+                format: '{point.y:.0f}', // one decimal
+                y: 40,
+                style: {
+                    fontSize: '15px',
+                    fontFamily: 'PT Sans, sans-serif'
+                }
+            }
+        }]
+    });
+}

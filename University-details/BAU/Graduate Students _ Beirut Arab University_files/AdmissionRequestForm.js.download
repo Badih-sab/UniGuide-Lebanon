@@ -1,0 +1,105 @@
+﻿_AdmissionRequestForm = new function () {
+
+    this.initialize = function (URLPrograms,level) {
+       
+        $('#FacultiesDDL').change(function () {
+         
+            $('#ProgramsDDL').empty();
+            $('#ProgramsDDL').prepend("<option value=''>Interested Program</option>").val('');
+          
+            $.ajax({
+                cache: false, async: false,
+
+                url: URLPrograms,
+                type: "GET",
+                data: { "IdFaculty": $(this).val(), "level": level},
+                success: function (data) {
+
+                    $.each(data, function (index, item) {
+                       
+                        $('#ProgramsDDL').append('<option value="' + item.value + '">' + item.label + '</option>');
+
+                    });
+
+                }
+            });
+
+
+        });
+
+
+    }
+    this.initializePartialPrograms = function (AdmissionPartialPrograms, level) {
+
+        $(".CallBAUPrograms").click(function (event) {
+          
+            var filter = $(this).data('filter');
+            var d = new Date();
+            var number = d.getTime()
+          
+            $.ajax({
+                cache: false, async: false,
+                url: AdmissionPartialPrograms,
+                type: "GET",
+                data: { "IdFaculty": $(this).attr("id"), "level": level, "number": number },
+                success: function (data) {
+                  
+                    data = data.replace("g-color-primary cbp-filter-item-active ", "");
+                    $('#BAUPrograms').html(data);
+                    $(".CallBAUPrograms").removeClass("g-color-primary cbp-filter-item-active")
+                    $("#" + filter).addClass("g-color-primary cbp-filter-item-active")
+
+                }
+            })
+        });
+    }
+    this.closeclick = function () {
+        $(".close").each(function () {
+            $(this).on("click", function () {
+                location.reload();
+            });
+        });
+    }
+
+    this.ValidateForm = function (form) {
+        $.validator.unobtrusive.parse(form);
+        var validator = form.validate();
+        if (!form.valid()) {
+            return false;
+        }
+        return true;
+    }
+
+    this.submitform = function () {
+        $("#admissionRequestForm").submit(function (e) {
+           
+            var form = $("#admissionRequestForm");
+            var l = Ladda.create(document.querySelector('.ladda-button'));
+            l.start();
+
+            if (!_AdmissionRequestForm.ValidateForm(form)) {
+                l.stop();
+                return false;
+            }
+
+            return true;
+        });
+    }
+
+    this.ajaxSuccess = function (result) {
+       
+        var l = Ladda.create(document.querySelector('.ladda-button'));
+        l.stop();
+
+        if (result == true) {
+            $("#successMessage").show();
+            $("#failedMessage").hide();
+        }
+        else {
+            $("#failedMessage").show();
+            $("#successMessage").hide();
+        }
+        $("#admissionRequestForm")[0].reset();
+    }
+
+}

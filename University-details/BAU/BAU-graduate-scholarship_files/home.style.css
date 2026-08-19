@@ -1,0 +1,23 @@
+﻿.homenewsevents .u-arrow-v1, .mainbanner .u-arrow-v1,.home-spotlight-js-carousel .u-arrow-v1 { top:-15px!important; background-color:#0089c9!important; color:white}
+/*.home-spotlight-js-carousel .slick-track {width:auto!important; }*/
+.js-carousel-testimonial .u-arrow-v1 { background-color:white!important; color:#0089c9!important}
+.mainbanner .u-arrow-v1 {top:15px!important; }
+.mainbanner .bottomdescription { background-color:rgba(0,0,0,.4);}
+.homenewsevents .slick-slide { background-color:#f7f7f7!important }
+.ui-menu-item:focus  {color:#222222!important; background-color:white!important; border-color: #138ac7!important;}
+.ui-menu-item:hover  {color:#222222!important; background-color:white!important; border-color: #138ac7!important;}
+
+/*.ui-state-active .fa-check,.ui-state-active .fa-map-marker{ color:white!important }*/
+.ui-state-active {color:#222222!important; background-color:white!important; border-color: #138ac7!important;}
+.ui-autocomplete li { background-color:white!important }
+.campuslife iframe, .campuslife article, .campuslife figure {width:100%!important;height:100%!important }
+/*.coursesearch .u-check span:hover { color:#138ac7!important }*/
+.coursesearch select.form-control-lg:not([size]):not([multiple]), .input-group-lg > select.form-control:not([size]):not([multiple]), .input-group-lg > select.input-group-addon:not([size]):not([multiple]), .input-group-lg > .input-group-btn > select.btn:not([size]):not([multiple]) {height: calc(2.3125rem + 11px)!important; }
+.coursesearch .input[type="checkbox"]:checked:hover { color:white!important}
+.coursesearch .loading {    
+    background-color: #ffffff;
+    background-image: url("/Content//Home/img/wait.gif");
+    background-size: 25px 25px;
+    background-position:right center;
+    background-repeat: no-repeat;
+}

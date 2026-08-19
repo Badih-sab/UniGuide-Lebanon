@@ -1,0 +1,33 @@
+$(document).ready(function () {
+        
+    //var mobihtml = '<li class="main-menu-first-li 0--lg mobi-li" data-animation-in="fadeIn" data-animation-out="fadeOut" data-position="right"><a id="mega-menu-label-1" class="nav-link g-px-0" href="/Alumni" aria-haspopup="true" aria-expanded="false">Alumni<span class="sr-only">(current)</span></a></li>';
+    //mobihtml += '<li class="main-menu-first-li nav-item g-mx-20--lg mobi-li" data-animation-in="fadeIn" data-animation-out="fadeOut" data-position="right"><a id="mega-menu-label-1" class="nav-link g-px-0" href="/human-resources/bau-careers" aria-haspopup="true" aria-expanded="false">Careers at BAU<span class="sr-only">(current)</span></a></li>';
+    //mobihtml += '<li class="main-menu-first-li  nav-item g-mx-20--lg mobi-li" data-animation-in="fadeIn" data-animation-out="fadeOut" data-position="right"><a id="mega-menu-label-1" class="nav-link g-px-0" href="/Libraries" aria-haspopup="true" aria-expanded="false">Libraries<span class="sr-only">(current)</span></a></li>';
+    //mobihtml += '<li class="main-menu-first-li  nav-item g-mx-20--lg mobi-li" data-animation-in="fadeIn" data-animation-out="fadeOut" data-position="right"><a id="mega-menu-label-1" class="nav-link g-px-0" href="/Accreditation" aria-haspopup="true" aria-expanded="false">Accreditation<span class="sr-only">(current)</span></a></li>';
+    //mobihtml += '<li class="main-menu-first-li  nav-item g-mx-20--lg mobi-li" data-animation-in="fadeIn" data-animation-out="fadeOut" data-position="right"><a id="mega-menu-label-1" class="nav-link g-px-0" href="https://iconnect.bau.edu.lb/web/home" aria-haspopup="true" aria-expanded="false">IConnect<span class="sr-only">(current)</span></a></li>';
+
+    //    $(window).resize(function (e) {
+    //        $('.items-menu-nav .mobi-li').each(function () {
+
+    //            $(this).remove();
+    //        });
+           
+    //        if ($(window).width() < 501) {
+              
+    //            if ($('.items-menu-nav .mobi-li').length == 0) {
+                  
+    //                $(".items-menu-nav").append(mobihtml);
+    //            }
+                
+    //        }
+
+    //    });
+
+       
+    //        if ($(window).width() < 501) {
+    //            $(".items-menu-nav").append(mobihtml);
+    //        }
+
+       
+  
+})

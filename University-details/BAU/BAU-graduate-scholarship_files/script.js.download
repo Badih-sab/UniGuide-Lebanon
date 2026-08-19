@@ -1,0 +1,473 @@
+var SearchProgramTimer;
+var banners = [];
+var mainMenuNews = [];
+
+const locations = {
+    '1': 'Beirut',
+    '2': 'Debbieh',
+    '3': 'Tripoli',
+    '4': 'Bekaa',
+    '5': 'No Campus',
+    '6': 'Debbieh, Beirut',
+    '7': 'Debbieh, Tripoli'
+};
+
+(function ($) {
+    'use strict';
+
+    // Wow and animate.css initialise
+    new WOW().init();
+
+    getBanners();
+
+    //document.getElementById("js-header").style.display = "none";
+
+    // Preloader initialise
+    $("#preloader").animate(
+        {
+            opacity: "0",
+        },
+        600,
+        function () {
+            setTimeout(function () {
+                $("#preloader").css("visibility", "hidden").fadeOut();
+
+                document.getElementById("js-header").style.display = "block";
+            }, 300);
+        }
+    );
+
+    /* When the user scrolls down, hide the navbar. When the user scrolls up, show the navbar */
+    var prevScrollpos = window.pageYOffset;
+    window.onscroll = function () {
+        var currentScrollPos = window.pageYOffset;
+        if (currentScrollPos == 0) {
+            document.getElementById("js-header").style.top = "0";
+            //document.getElementById("topbar-menu").style.display = "block";
+            //document.getElementById("megaMenuDivId").style.display = "block";
+            document.getElementById("js-header").style.display = "block";
+        } else {
+            //if (currentScrollPos > 120) {
+            //	document.getElementById("js-header").style.display = "none";
+            //}
+            //else {
+            //	document.getElementById("js-header").style.display = "block";
+            //}
+
+            //if (! isMobile()) {
+            //    document.getElementById("js-header").style.top = "-120px";
+            //}
+
+            //document.getElementById("topbar-menu").style.display = "none";
+            //document.getElementById("megaMenuDivId").style.display = "none";
+
+            //document.getElementById("js-header").style.display = "none";
+        }
+        prevScrollpos = currentScrollPos;
+    }
+
+    // initialization of popups
+    $.HSCore.components.HSModalWindow.init('[data-modal-target]');
+
+    // initialization of carousel
+    $.HSCore.components.HSCarousel.init('[class*="js-carousel"]');
+
+    $('#js-carousel-sync-for').on('init', function (event, slick) {
+        $(slick.$slides).css('height', 'auto');
+    });
+
+    $('#js-carousel-sync-nav').on('init', function (event, slick) {
+        $(slick.$slides).css('height', 'auto');
+    });
+
+    // initialization of revolution slider
+    var tpj = jQuery;
+
+    var revapi1014;
+    tpj(document).ready(function () {
+        if (tpj("#rev_slider_1014_1").revolution == undefined) {
+            revslider_showDoubleJqueryError("#rev_slider_1014_1");
+        } else {
+            revapi1014 = tpj("#rev_slider_1014_1").show().revolution({
+                sliderType: "standard",
+                jsFileLocation: "revolution/js/",
+                sliderLayout: "auto",
+                dottedOverlay: "none",
+                delay: 4000,
+                navigation: {
+                    keyboardNavigation: "off",
+                    keyboard_direction: "horizontal",
+                    mouseScrollNavigation: "off",
+                    mouseScrollReverse: "default",
+                    onHoverStop: "off",
+                    touch: {
+                        touchenabled: "on",
+                        swipe_threshold: 75,
+                        swipe_min_touches: 1,
+                        swipe_direction: "horizontal",
+                        drag_block_vertical: false
+                    }
+                    ,
+                    arrows: {
+                        style: "uranus",
+                        enable: true,
+                        hide_onmobile: true,
+                        hide_under: 768,
+                        hide_onleave: false,
+                        tmp: '',
+                        left: {
+                            h_align: "left",
+                            v_align: "center",
+                            h_offset: 20,
+                            v_offset: 0
+                        },
+                        right: {
+                            h_align: "right",
+                            v_align: "center",
+                            h_offset: 20,
+                            v_offset: 0
+                        }
+                    }
+                },
+                parallax: {
+                    type: "mouse",
+                    origo: "slidercenter",
+                    speed: 2000,
+                    levels: [2, 3, 4, 5, 6, 7, 12, 16, 10, 50],
+                    disable_onmobile: "on"
+                },
+                responsiveLevels: [1240, 1024, 778, 480],
+                visibilityLevels: [1240, 1024, 778, 480],
+                gridwidth: [1240, 1024, 778, 480],
+                gridheight: [500, 450, 400, 350],
+                lazyType: "none",
+                shadow: 0,
+                spinner: "off",
+                stopLoop: "off",
+                stopAfterLoops:-1,
+                stopAtSlide: -1,
+                shuffle: "off",
+                autoHeight: "off",
+                fullScreenAutoWidth: "off",
+                fullScreenAlignForce: "off",
+                fullScreenOffsetContainer: "#js-header",
+                fullScreenOffset: "",
+                disableProgressBar: "on",
+                hideThumbsOnMobile: "off",
+                hideSliderAtLimit: 0,
+                hideCaptionAtLimit: 0,
+                hideAllCaptionAtLilmit: 0,
+                debugMode: false,
+                fallbacks: {
+                    simplifyAll: "off",
+                    nextSlideOnWindowFocus: "off",
+                    disableFocusListener: false
+                }
+            });
+        }
+
+        RsTypewriterAddOn(tpj, revapi1014);
+
+        const imagesInstagram = document.getElementsByClassName("fa-instagram");
+        for (var i = 0; i < imagesInstagram.length; i++) {
+            imagesInstagram[i].classList.add('fa-brands');
+        }
+
+        const imagesFacebook = document.getElementsByClassName("fa-facebook");
+        for (var i = 0; i < imagesFacebook.length; i++) {
+            imagesFacebook[i].classList.add('fa-brands');
+        }
+
+        const imagesLinkedin = document.getElementsByClassName("fa-linkedin");
+        for (var i = 0; i < imagesLinkedin.length; i++) {
+            imagesLinkedin[i].classList.add('fa-brands');
+        }
+
+        const imagesTwitter = document.getElementsByClassName("fa-twitter");
+        for (var i = 0; i < imagesTwitter.length; i++) {
+            imagesTwitter[i].classList.add('fa-brands');
+        }
+
+        const imagesYoutube = document.getElementsByClassName("fa-youtube");
+        for (var i = 0; i < imagesYoutube.length; i++) {
+            imagesYoutube[i].classList.add('fa-brands');
+        }
+
+        const imagesDribbble = document.getElementsByClassName("fa-dribbble");
+        for (var i = 0; i < imagesDribbble.length; i++) {
+            imagesDribbble[i].classList.add('fa-brands');
+        }
+
+        //Engineering/Modern-Cybersecurity fit the row all pade width
+        const timelineList = document.getElementsByClassName("u-timeline-v3");
+        for (var i = 0; i < timelineList.length; i++) {
+            timelineList[i].classList.add('w-full');
+        }
+
+        const carouselList = document.getElementsByClassName("js-carousel");
+        for (var i = 0; i < carouselList.length; i++) {
+            carouselList[i].removeAttribute("data-responsive");
+        }
+    });
+
+    $("#bodyId").on("click", function () {
+        $('#health-services-2').hide();
+    });
+
+    $("#health-services-invoker-2").on("click", function () {
+        $('#health-services-2').show();
+    });
+
+    $("#searchById").on('keydown', function (e) {
+        if (e.key == 'Enter') {
+            var currentPage = document.getElementById("CurrentPage") != null ? document.getElementById("CurrentPage").value : 1;
+            SearchResultsInitByPage(e.target.value, currentPage);
+        }
+    });
+
+    $('#majorFilterInputId').on('keyup', function () {
+        console.log("innn");
+        clearTimeout(SearchProgramTimer);
+        SearchProgramTimer = setTimeout(SearchProgramSendRequest, 1000);
+    });
+
+    var publicationsAboutCarousel = document.getElementById("publicationsAboutCarousel");
+    if (publicationsAboutCarousel != null) {
+        //$('#publicationsAboutCarousel').slick({
+        //    slidesToShow: 3,
+        //    dots: true,
+        //    arrows: true,
+        //});
+
+        //$(document).on('ready', function () {
+
+        //    $.HSCore.components.HSCarousel.init('.js-carousel');
+        //    $('.js-carousel').slick('setOption', 'responsive', [{
+        //        breakpoint: 2800,
+        //        settings: {
+        //            slidesToShow: 3
+        //        }
+        //    }, {
+        //        breakpoint: 1600,
+        //        settings: {
+        //            slidesToShow: 3
+        //        }
+        //    }, {
+        //        breakpoint: 900,
+        //        settings: {
+        //            slidesToShow: 2
+        //        }
+        //    }, {
+        //        breakpoint: 650,
+        //        settings: {
+        //            slidesToShow: 1
+        //        }
+        //    }, {
+        //        breakpoint: 250,
+        //        settings: {
+        //            slidesToShow: 1
+        //        }
+        //    }, {
+        //        breakpoint: 1,
+        //        settings: {
+        //            slidesToShow: 1
+        //        }
+        //    }], true);
+        //});
+    }
+})(jQuery);
+
+function SearchResultsInitByPage(value, currentPage) {
+    var url = "/Home/Search-Results?keyword=" + value + "&Page=" + currentPage;
+    window.location.href = url;
+}
+
+function SearchResultsByPage(currentPage) {
+    var keyword = document.getElementById("KeywordSearch").value;
+    var url = "/Home/Search-Results?keyword=" + keyword + "&Page=" + currentPage;
+    window.location.href = url;
+}
+
+function isMobile() {
+    return /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        window.matchMedia("(max-width: 768px)").matches;
+}
+const menus = document.querySelectorAll('.hs-has-mega-menu');
+
+menus.forEach(menu => {
+    const mega = menu.querySelector('.hs-mega-menu');
+
+    menu.addEventListener('mouseenter', () => {
+        mega.classList.remove('hide');
+        mega.classList.add('show');
+    });
+
+    menu.addEventListener('mouseleave', () => {
+        mega.classList.remove('show');
+        mega.classList.add('hide');
+    });
+});
+
+function getBanners() {
+    $.ajax({
+        url: '/Home/GetBanners',
+        type: 'GET',
+        async: false,
+        dataType: 'json',
+        success: function (result) {
+            console.log("-----------getBanners");
+            console.log(result);
+            banners = result.bannerImages;
+
+            var elemBannerCarouselDivId = document.getElementById("BannerCarouselDivId");
+            var htmlContent = '';
+
+            for (var i = 0; i < banners.$values.length; i++) {
+                var imgPath = banners.$values[i].imagePath;
+
+                if (window.innerWidth <= 768 && imgPath && !imgPath.includes('-mobile')) {
+                    var dotIndex = imgPath.lastIndexOf('.');
+                    if (dotIndex !== -1) {
+                        imgPath = imgPath.substring(0, dotIndex) + '-mobile' + imgPath.substring(dotIndex);
+                    }
+                }
+
+            //    htmlContent += '<div class="js-slide g-bg-img-hero" style="background-image: url(' + imgPath + '); background-size: cover !important; background-position: left bottom !important; height: 450px !important;"></div>';
+                htmlContent += '<div class="js-slide g-bg-img-hero" style="background-image: url(' + imgPath + ');  height: 450px !important;"></div>';
+
+            }
+
+            elemBannerCarouselDivId.innerHTML = htmlContent;
+            $('#BannerCarouselDivId .js-slide').removeClass('g-height-100vh g-min-height-400');
+
+            if ($.HCore && $.HCore.components.HCarousel) {
+                $.HCore.components.HCarousel.init('#BannerCarouselDivId');
+            }
+        },
+        failure: function (response) {
+            console.log(response);
+        },
+        error: function (response) {
+            console.log('error... : *****   ' + response.responseText);
+        }
+    });
+}
+function SearchProgramSendRequest() {
+    var val = $("#majorFilterInputId").val();
+
+    if (val.length == 0) {
+        closeAllLists();
+        return false;
+    }
+
+    $.ajax({
+        url: '/Home/SearchProgramAutocomplete',
+        type: 'GET',
+        async: false,
+        dataType: 'json',
+        data: { Prefix: val },
+        success: function (result) {
+            console.log(result);
+            var data = result.bauProgramsByLevelDto;
+            console.log(data);
+
+            fillSearchAutocomplet(document.getElementById("majorFilterInputId"), data.$values, val);
+        },
+        failure: function (response) {
+            console.log(response);
+        },
+        error: function (response) {
+            console.log(response);
+            console.log('error... : *****   ' + response.responseText);
+        }
+    });
+}
+
+function fillSearchAutocomplet(inp, arr, prefix) {
+    var a, b, i, val = prefix;
+    /*close any already open lists of autocompleted values*/
+    closeAllLists();
+    if (!val) { return false; }
+    currentFocus = -1;
+    /*create a DIV element that will contain the items (values):*/
+    a = document.createElement("DIV");
+    a.setAttribute("id", inp.id + "autocomplete-list");
+    a.setAttribute("class", "autocomplete-items");
+    /*append the DIV element as a child of the autocomplete container:*/
+    inp.parentNode.appendChild(a);
+    /*for each item in the array...*/
+
+    for (i = 0; i < arr.length; i++) {
+        b = document.createElement("DIV");
+        var text = boldQuery(arr[i].programName, val);
+        var level = arr[i].level;
+        if (level != null && level.length > 0) {
+            level = "<span class='italic'> (" + arr[i].level + ")</span>";
+        }
+        var campusesIds = arr[i].campusesId;
+        if (campusesIds != null && campusesIds.length > 0) {
+            var tabCampus = campusesIds.split(",");
+            var campuses = " - <i class='fa fa-solid fa-location-dot text-blue-500'></i>";
+            for (var j = 0; j < tabCampus.length; j++) {
+                if (tabCampus[j] != null && tabCampus[j].length > 0) {
+                    if (campuses.length > 0 && j > 0) campuses = campuses + ", ";
+                    campuses += "<span class='italic pl-1'>" + locations[tabCampus[j].replace(",", "")] + "</span>";
+                }
+            }
+        }
+
+        //b.innerHTML = text;
+        /*insert a input field that will hold the current array item's value:*/
+        b.innerHTML = "<a href='" + arr[i].url + "'>" + text + level + campuses + "</a>";
+        /*execute a function when someone clicks on the item value (DIV element):*/
+        b.addEventListener("click", function (e) {
+            /*insert the value for the autocomplete text field:*/
+            inp.value = this.getElementsByTagName("input")[0].value;
+            /*close the list of autocompleted values,
+            (or any other open lists of autocompleted values:*/
+            closeAllLists();
+        });
+        a.appendChild(b);
+    }
+
+    console.log(inp.innerHTML)
+}
+
+const boldQuery = (str, query) => {
+    const n = str.toUpperCase();
+    const q = query.toUpperCase();
+    const x = n.indexOf(q);
+    if (!q || x === -1) {
+        return str; // bail early
+    }
+    const l = q.length;
+    return str.substr(0, x) + '<span class="font-bold text-blue-500">' + str.substr(x, l) + '</span>' + str.substr(x + l);
+}
+
+function closeAllLists(elmnt) {
+    /*close all autocomplete lists in the document,
+    except the one passed as an argument:*/
+    var x = document.getElementsByClassName("autocomplete-items");
+    for (var i = 0; i < x.length; i++) {
+        if (elmnt != x[i] && elmnt != document.getElementById("majorFilterInputId")) {
+            x[i].parentNode.removeChild(x[i]);
+        }
+    }
+}
+/*execute a function when someone clicks in the document:*/
+document.addEventListener("click", function (e) {
+    closeAllLists(e.target);
+});
+
+function initMap() {
+    $.HSCore.components.HSGMap.init('.js-g-map');
+}
+
+function toggleDropdown(event, id) {
+    const menu = document.getElementById(id);
+    console.log(menu.style.display);
+    menu.style.display = (menu.style.display === "" || menu.style.display === "none") ? "block" : "none";
+
+    event.stopPropagation(); // prevent dropdown from closing
+    event.preventDefault();  // optional: avoid navigating if href="#"
+}

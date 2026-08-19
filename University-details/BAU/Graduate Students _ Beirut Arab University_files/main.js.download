@@ -1,0 +1,529 @@
+$(document).ready(function(){
+
+	$('.selectHolder').click(function (e) {
+		e.preventDefault();
+		$('.dropdown').not($(this).children()).hide();
+		$(this).toggleClass('active');
+		$(this).find('.dropdown').slideToggle(300);
+	});
+
+	$('.dropdownItem').click(function (e) {
+		e.preventDefault();
+		$(this).siblings().removeClass('selected');
+		$(this).addClass('selected');
+		$(this).parent().parent().find('.selectLabel').text($(this).find('a').text());
+	});
+
+
+	$('.newsSlider .owl-carousel').owlCarousel({
+		items : 5,
+		loop: false,
+		nav: true,
+		dots: false,
+		slideTransition: 'linear',
+		// stagePadding: 100,
+		navText: ["<img src='/Content/BI/img/icon-arrow-blue-back.png'>","<img src='/Content/BI/img/icon-arrow-blue.png'>"],
+		responsive : {
+			1700 : {
+				items : 5,
+				// stagePadding: 100
+			},
+			1366: {
+				items : 5,
+				// stagePadding: 100
+			},
+			993: {
+				items : 3,
+				// stagePadding: 150
+			},
+			768: {
+				items : 3,
+				// stagePadding: 150
+			},
+			0: {
+				items : 1,
+				stagePadding: 30,
+			}
+		}
+	});
+
+	$('.newsSlider .owl-carousel .owl-nav button.owl-prev').hover(function() {
+		if (!$(this).hasClass('disabled')) {
+			$(this).find('img').attr("src","/Content/BI/img/icon-arrow-back.png");
+		}
+	}, function() {
+		$(this).find('img').attr("src","/Content/BI/img/icon-arrow-blue-back.png");
+	})
+
+	$('.newsSlider .owl-carousel .owl-nav button.owl-next').hover(function() {
+		if (!$(this).hasClass('disabled')) {
+			$(this).find('img').attr("src","/Content/BI/img/icon-arrow.png");
+		}
+	}, function() {
+		$(this).find('img').attr("src","/Content/BI/img/icon-arrow-blue.png");
+	})
+
+	if ($(window).width() > 768) {
+		var right = ($(window).width() - $('.wrapper').width()) / 2;
+		$('.newsSlider .owl-nav').css('right', right);
+	}
+
+
+	$('.journalSlider .owl-carousel').owlCarousel({
+	    items: 3,
+	    loop: false,
+	    nav: true,
+	    dots: false,
+	    slideTransition: 'linear',
+	    // stagePadding: 100,
+	    navText: ["<img src='/Content/BI/img/icon-arrow-blue-back.png'>", "<img src='/Content/BI/img/icon-arrow-blue.png'>"],
+	    responsive: {
+	        1921: {
+	            items: 3,
+	            // stagePadding: 100
+	        },
+	        1920: {
+	            items: 3,
+	            // stagePadding: 100
+	        },
+	        1700: {
+	            items: 3,
+	            // stagePadding: 100
+	        },
+	        1366: {
+	            items: 3,
+	            // stagePadding: 100
+	        },
+	        993: {
+	            items: 3,
+	            // stagePadding: 150
+	        },
+	        768: {
+	            items: 2,
+	            // stagePadding: 150
+	        },
+	        0: {
+	            items: 1,
+	            stagePadding: 30,
+	        }
+	    }
+	});
+
+	$('.journalSlider .owl-carousel .owl-nav button.owl-prev').hover(function () {
+	    if (!$(this).hasClass('disabled')) {
+	        $(this).find('img').attr("src", "/Content/BI/img/icon-arrow-back.png");
+	    }
+	}, function () {
+	    $(this).find('img').attr("src", "/Content/BI/img/icon-arrow-blue-back.png");
+	})
+
+	$('.journalSlider .owl-carousel .owl-nav button.owl-next').hover(function () {
+	    if (!$(this).hasClass('disabled')) {
+	        $(this).find('img').attr("src", "/Content/BI/img/icon-arrow.png");
+	    }
+	}, function () {
+	    $(this).find('img').attr("src", "/Content/BI/img/icon-arrow-blue.png");
+	})
+
+	if ($(window).width() > 768) {
+	    var right = ($(window).width() - $('.wrapper').width()) / 2;
+	    $('.journalSlider .owl-nav').css('right', right);
+	}
+
+	$('.journalSlider .textBlock').sameHeight();
+
+	$('.newsSlider .textBlock').sameHeight();
+
+	$('.facultySlider .owl-carousel').owlCarousel({
+		items : 3,
+		loop: false,
+		nav: false,
+		dots: false,
+		startPosition: 1,
+		slideTransition: 'linear',
+		// stagePadding: 600,
+		responsive : {
+			// 1700: {
+			// 	stagePadding: 600
+			// },
+			// 1366: {
+			// 	stagePadding: 400
+			// },
+			769: {
+				items: 3,
+				// stagePadding: 0
+			},
+			0: {
+				items: 1,
+				// stagePadding: 30
+			}
+		},
+		onDragged: function(e) {
+			var currentIndex = e.item.index;
+
+			$('.sliderLine .blueLine').css('left', (100 / sliderItems) * currentIndex + '%');
+		}
+	});
+
+	$('.facultyTextSlider .owl-carousel').owlCarousel({
+		items : 1,
+		loop: true,
+		nav: false,
+		dots: true,
+		slideTransition: 'linear',
+	});
+
+	$('.quoteSlider .owl-carousel').owlCarousel({
+		items : 1,
+		loop: true,
+		nav: true,
+		dots: false,
+		slideTransition: 'linear',
+		navText: ["<img src='/Content/BI/img/icon-arrow-blue-back.png'>","<img src='/Content/BI/img/icon-arrow-blue.png'>"],
+	});
+
+	$('.storiesSlider .owl-carousel').owlCarousel({
+	    items: 1,
+	    loop: true,
+	    nav: true,
+	    dots: true,
+	    autoplay: false,
+	    slideTransition: 'linear',
+	    navText: ["<img src='/Content/BI/img/icon-arrow-blue-back.png'>", "<img src='/Content/BI/img/icon-arrow-blue.png'>"],
+	    responsive: {
+	        1700: {
+	            items: 2,
+	            // stagePadding: 100
+	        },
+	        1366: {
+	            items: 2,
+	            // stagePadding: 100
+	        },
+	        993: {
+	            items: 2,
+	            // stagePadding: 150
+	        },
+	        768: {
+	            items: 1,
+	            // stagePadding: 150
+	        },
+	        0: {
+	            items: 1,
+	            stagePadding: 30,
+	        }
+	    }
+	});
+
+
+
+
+	$('.campusLifeListing .itemHolder').sameHeight();
+
+	$('.newsAnnouncement .close').click( function() {
+		$('.newsAnnouncement').hide();
+	})
+
+	$('.expand').click( function() {
+		$('.footer').toggleClass('open');
+		$('.footerMenu').slideToggle(300);
+	})
+
+	// Inview
+	$('.itemHolder.animate').each(function(i) {
+		var $this = $(this);
+		$this.css('transition-delay', (120 * i) + 'ms' );
+	});
+
+
+	inView('.animate, .parallax-view')
+		.on("enter",function(t){
+			 t.classList.add("in-view");
+			 t.classList.add("float");
+		})
+		.on("exit",function(t){
+			 t.classList.remove("float");
+	});
+		inView.offset(100);
+
+	$('.openSearch').click( function() {
+		$('body').toggleClass('search-open');
+	})
+
+	$('.searchOverlay .close').click( function() {
+		$('body').removeClass('search-open');
+	})
+
+	$('.anchorHolder .navigation').click( function(e) {
+
+		e.preventDefault();
+		var scroll = "+=0";
+		var slideItem = $('.sectionAnchors li').width();
+
+		if ($(this).hasClass('navigation-right')) {
+			//right
+			scroll = "+=" + slideItem;
+
+		} else {
+			//left
+			scroll = "-=" + slideItem;
+		}
+
+		$('.anchorListing').animate({
+			scrollLeft: scroll
+		}, 300);
+
+
+
+	})
+	$('.anchorHolder .navigation.navigation-right').click( function(e) {
+				$('.anchorListing .listingItemLI.hasSubItem.leftDropdown').each(function(){
+					var offsetLeft=$(this).position().left;
+					var offsetRight=(($('.anchorListing').width())-offsetLeft);
+						if(offsetRight>400){
+							$(this).removeClass("leftDropdown");
+						}
+
+				});
+
+	});
+
+	$('.anchorHolder .navigation.navigation-left').click( function() {
+		$('.anchorListing .listingItemLI.hasSubItem').each(function(){
+			var offsetLeft=$(this).position().left;
+			var offsetRight=(($('.anchorListing').width())-offsetLeft);
+			if(offsetRight<600){
+				$(this).addClass("leftDropdown");
+			}
+
+		});
+	});
+
+
+	$('.anchorListing .listingItemLI.hasSubItem').each(function(){
+		var offsetLeft=$(this).position().left;
+		var offsetRight=(($('.anchorListing').width())-offsetLeft);
+		if(offsetRight<600){
+			$(this).addClass("leftDropdown");
+		}
+
+	});
+ $('.anchorListing .listingItemLI.hasSubItem').mouseenter(function(){
+	 if($('.sectionAnchors').has('.ddThirdLevel')){
+
+  		$('.anchorListing').css("padding-bottom",$('.hasSubItem .ddThirdLevel').height()+$('.hasSubItem .ddSecondLevel').height());
+  	} else{
+  		$('.anchorListing').css("padding-bottom",$('.hasSubItem .ddSecondLevel').height());
+  	}
+});
+ $('.anchorListing .listingItemLI.hasSubItem').mouseleave(function () {
+	 $('.anchorListing').css("padding-bottom","0");
+ });
+
+	$('.newsListing .textBlock').sameHeight();
+
+	$('.imageSlider .owl-carousel').owlCarousel({
+		items : 1,
+		loop: true,
+		nav: false,
+		dots: true,
+		slideTransition: 'linear',
+	});
+
+	$(".slickSlider").slick({
+		infinite: true,
+		centerMode: true,
+		slidesToShow: 1,
+		centerPadding: '300px',
+		arrows: true,
+		responsive: [{
+			breakpoint: 1200,
+			settings: {
+				centerPadding: '200px',
+			}
+		}, {
+			breakpoint: 769,
+			settings: {
+				centerPadding: '150px',
+			}
+		}, {
+			breakpoint: 577,
+			settings: {
+				centerPadding: '100px',
+			}
+		}, {
+			breakpoint: 420,
+			settings: {
+				centerPadding: '70px',
+			}
+		}]
+	});
+
+	// Mobile menu activator
+	$('.menu-activator .lines-button').on('click', function() {
+		$('body').toggleClass('menu-on');
+		$(this).toggleClass('close');
+	});
+
+	//hide menu if clicked outside
+	$(document).mouseup(function(e)
+	{
+		var container = $('.bottomHeader .menusMain');
+		// if the target of the click isn't the container nor a descendant of the container
+		if (!container.is(e.target) && container.has(e.target).length === 0)
+		{
+			$('body').removeClass('menu-on');
+			$('.menu-activator .lines-button').removeClass('close');
+		}
+	});
+
+	if ($(window).width() < 1025) {
+
+		$('.campusLifeListing').addClass('owl-carousel');
+		$('.campusLifeListing').addClass('owl-theme');
+		$('.campusLifeListing').removeClass('row');
+		$('.campusLifeListing .listingItemLI').removeClass('col-md-4 col-sm-6 col-xs-12');
+		$('.campusLifeListing .itemHolder').removeClass('animate');
+
+		$('.campusLifeListing').owlCarousel({
+			items : 1,
+			loop: false,
+			nav: false,
+			dots: true,
+			slideTransition: 'linear',
+			stagePadding: 30,
+			responsive: {
+			
+			    1366: {
+			        items: 3,
+			        // stagePadding: 100
+			    },
+			    993: {
+			        items: 2,
+			        // stagePadding: 50
+			    },
+			    768: {
+			        items: 2,
+			       // stagePadding: 50
+			    },
+			    0: {
+			        items: 1,
+			        //stagePadding: 30,
+			    }
+			}
+		});
+
+		$('.campusLifeListing .textBlock').sameHeight();
+	}
+
+	$('.anchorMenu-activator .lines-button').click(function() {
+		$('.anchorListing').slideToggle(300);
+		$(this).toggleClass('close');
+	})
+
+
+
+	//setInterval( function(){
+	//	$('.bannerTitle span').fadeOut( function() {
+	//		var text = $('.bannerTitle span').text();
+	//		if (text == "opportunities") {
+	//			$('.bannerTitle span').text('diversity');
+	//		} else if (text == "diversity") {
+	//			$('.bannerTitle span').text('exploration');
+	//		} else {
+	//			$('.bannerTitle span').text('opportunities');
+	//		}
+	//	});
+	//	$('.bannerTitle span').fadeIn(500);
+	//}, 3000);
+
+
+	//scroll bar dash
+	var sliderItems = Math.ceil($('.facultySlider .owl-item').length / 3);
+	if ($(window).width() < 769) {
+		sliderItems = $('.facultySlider .owl-item').length;
+	}
+
+
+	$('.sliderLine .blueLine').width(100 / sliderItems + '%');
+	$('.sliderLine .blueLine').css('left', 100 / sliderItems + '%');
+
+	//news announcement
+	setTimeout(function(){
+		$('.newsAnnouncement').fadeIn();
+		if ($(window).width() < 769) {
+			$('.newsAnnouncement').css('display', 'flex');
+		}
+	}, 2000);
+
+
+
+	if ($(window).width() < 1200) {
+
+        // STARTING LEVEL 1 ON CLICK
+		$('.menuItem.hasSubItem').click( function(e) {
+			if (e.target.className != 'backArrow-mobile') {
+			    $(this).find('.ddSecondLevel').addClass('open');
+			}
+		})
+
+        // BACK TO LEVEL1
+		$('.backArrow-mobile').click(function(e) {
+			$('.header .menuItem .ddSecondLevel').removeClass('open');
+		})
+
+        //STARTING LEVEL 2 ON CLICK
+		$('.anchorListing .listingItemLI.hasSubItem .submenu-arrow').click( function(e) {
+			if (e.target.className != 'backArrow-mobile') {
+			    $(this).parent().find('.ddSecondLevel').addClass('open');
+			}
+		})
+
+		$('.anchorListing .listingItemLI.hasSubItem').each(function(){
+			var anchor=	$(this).find('.anchorItem').html();
+			$(this).find('.ddSecondLevel > ul').prepend("<li><span class='mobile-anchor-90perc'><a>"+anchor+"</li></a></span>");
+
+		});
+
+	    //STARTING LEVEL 3 ON CLICK
+		$('.anchorListing .ddSecondLevel #liContainer.hasSubItem .submenu-arrow').click( function(e) {
+			if (e.target.className != 'backArrow-mobile') {
+			    $(this).parent().find('.ddThirdLevel').addClass('open');
+			    $('.ddSecondLevel > .backArrow-mobile').hide();
+			    $('.anchorListing .listingItemLI.hasSubItem .submenu-arrow').hide();
+			}
+
+		})
+
+		$('.anchorListing .ddSecondLevel #liContainer.hasSubItem').each(function(){
+			var anchorr=	$(this).find('a').html();
+			$(this).find('.ddThirdLevel ul').prepend("<li><span class='mobile-anchor-90perc'><a>" + anchorr + "</li></a></span>");
+
+
+		});
+
+
+		$('.anchorListing .ddSecondLevel > .backArrow-mobile').click(function(e) {
+		    $('.anchorListing .listingItemLI.hasSubItem .ddSecondLevel').removeClass('open visible');
+
+		})
+
+		$('.anchorListing .ddThirdLevel > .backArrow-mobile').click(function(e) {
+			$('.anchorListing .listingItemLI.hasSubItem .ddThirdLevel').removeClass('open visible');
+			$('.ddSecondLevel > .backArrow-mobile').show();
+			$('.anchorListing .listingItemLI.hasSubItem .submenu-arrow').show();
+		})
+	}
+
+	$('.link.hasSubMenu').click(function() {
+		$(this).parent().find('.linkSubMenu').slideToggle(300);
+	})
+
+
+	$('.sectionAnchors .listingItemLI.hasSubItem').hover(function(){
+		$(this).find('.ddSecondLevel').toggleClass("visible");
+		});
+
+		$('.ddSecondLevel #liContainer.hasSubItem').hover(function(){
+			$(this).find('.ddThirdLevel').toggleClass("visible");
+		});
+})

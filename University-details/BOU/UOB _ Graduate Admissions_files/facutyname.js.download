@@ -1,0 +1,1618 @@
+﻿
+
+function CheckDept() {
+    var title = document.URL;
+
+
+    //alert(title);
+    if (title.indexOf("#") > -1)
+        toggleContent(title.split('#')[1]);
+
+
+}
+
+
+
+function SetBanner() {
+
+    var title = document.URL;
+    var titlelower = title.toLowerCase();
+    //alert(titlelower);
+
+    // This condion is inserted here because it is not accessible in the next function where it should be!
+    if (titlelower.indexOf("aboutuob/presidency") > -1) {
+        //alert("president");
+        //for  President biography
+        var bkmark = "Bio";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+            
+        else
+            bkmark = "Bio";
+
+        //document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+        
+
+    }
+    
+  
+        // if (titlelower.indexOf("/currentstudents/pages/commencementprocedure.aspx") > -1) {
+      //alert("fet 3atem");
+       // document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/responsive/images/CommencementProcedure.jpg");
+       //  if (document.getElementById('divBanner').getAttribute('style').length > 0)
+       //     document.getElementById('divBanner').setAttribute("style", "background: url('/Style%20Library/responsive/images/CommencementProcedure.jpg');background-size: 100%;background-repeat:no-repeat;");
+   // }
+    
+
+    if (titlelower.indexOf("/currentstudents/pages/catalogue.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/responsive/images/Student-Committees.jpg");
+        if (document.getElementById('divBanner').getAttribute('style').length > 0)
+            document.getElementById('divBanner').setAttribute("style", "background: url('/Style%20Library/responsive/images/Student-Committees.jpg');background-size: 100%;background-repeat:no-repeat;");
+
+    }
+    
+    if (titlelower.indexOf("/highlights/pages/default.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/highlights/publishingImages/banner/eliasrahbaniacademy.jpg");
+    }
+
+
+    if (titlelower.indexOf("/aboutuob/pages/historyevolution.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/HistoryEvolution.jpg");
+    }
+
+
+    if (titlelower.indexOf("/aboutuob/pages/administrativeoffices.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/AdministrativeOffices.jpg");
+    }
+
+    if (titlelower.indexOf("/aboutuob/pages/missionstatement.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/mission.jpg");
+    }
+
+    if (titlelower.indexOf("corona/pages/measuresguidance.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/CoronaBanner.jpg");
+    }
+
+    if (titlelower.indexOf("corona/pages/trainings.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/CoronaBanner.jpg");
+    }
+
+
+
+    if (titlelower.indexOf("/aboutuob/presidency/pages/news.aspx") > -1) {
+
+        document.getElementById('divBanner').setAttribute('style', "display:none");
+
+    }
+
+
+
+    if (titlelower.indexOf("/academics/pages/educationalrelations.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/InternationalNational.jpg");
+    }
+
+
+    if (titlelower.indexOf("/aboutuob/uobglance/") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/uobglance.jpg");
+        if (document.getElementById('divBanner').getAttribute('style').length > 0)
+            document.getElementById('divBanner').setAttribute("style", "background: url('/Style%20Library/Images/AboutUOB/banners/uobglance.jpg');background-size: 100%;background-repeat:no-repeat;");
+
+    }
+
+    if (titlelower.indexOf("/news/allnews/") > -1) {
+
+        document.getElementById('imgBanner').setAttribute('style', "display: none");
+        document.getElementById('NewsSep').setAttribute('style', "display:''");
+
+    }
+
+    if (titlelower.indexOf("/ioe/") > -1) {
+
+        if (titlelower.indexOf("/ioe/pages/projects.aspx") > -1)
+            document.getElementById('amazingslider-wrapper-5').setAttribute('style', "display:none;");
+
+        if (titlelower.indexOf("/ioe/about/pages/messagedirector.aspx") > -1)
+            document.getElementById('amazingslider-wrapper-5').setAttribute('style', "display:none;");
+
+    }
+
+
+
+
+
+    if (titlelower.indexOf("/news/details/pages/careerfair2019.aspx") > -1) {
+
+        document.getElementById('imgBanner').setAttribute('src', "/news/Details/PublishingImages/CareerFair2019.jpg");
+        if (document.getElementById('divBanner').getAttribute('style').length > 0)
+            document.getElementById('divBanner').setAttribute("style", "background: url('/news/Details/PublishingImages/CareerFair2019.jpg');background-size: 100%;background-repeat:no-repeat;");
+
+
+    }
+
+
+
+    if (titlelower.indexOf("/currentstudents/campuslife/pages/studenthousing.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/housing.jpg");
+        document.getElementById('aBanner').setAttribute('href', '/CurrentStudents/StudentServices/Documents/StudentHousing/DormsApplication.pdf');
+        if (document.getElementById('divBanner').getAttribute('style').length > 0)
+            document.getElementById('divBanner').setAttribute("style", "background: url('/Style%20Library/Images/AboutUOB/banners/housing.jpg');background-size: 100%;background-repeat:no-repeat;");
+
+
+    }
+
+    if (titlelower.indexOf("/currentstudents/campuslife/pages/studentcommittees.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/studentcommittees.jpg");
+        if (document.getElementById('divBanner').getAttribute('style').length > 0)
+            document.getElementById('divBanner').setAttribute("style", "background: url('/Style%20Library/Images/AboutUOB/banners/studentcommittees.jpg');background-size: 100%;background-repeat:no-repeat;");
+
+
+    }
+
+    if (titlelower.indexOf("/currentstudents/studentservices/pages/careerservices.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/CareerServices.jpg");
+        if (document.getElementById('divBanner').getAttribute('style').length > 0)
+            document.getElementById('divBanner').setAttribute("style", "background: url('/Style%20Library/Images/AboutUOB/banners/CareerServices.jpg');background-size: 100%;background-repeat:no-repeat;");
+
+
+    }
+
+    if (titlelower.indexOf("/currentstudents/campuslife/pages/clubssocieties.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/ClubsSocieties.jpg");
+        if (document.getElementById('divBanner').getAttribute('style').length > 0)
+            document.getElementById('divBanner').setAttribute("style", "background: url('/Style%20Library/Images/AboutUOB/banners/ClubsSocieties.jpg');background-size: 100%;background-repeat:no-repeat;");
+
+    }
+    
+    
+     if (titlelower.indexOf("/currentstudents/studentservices/pages/specialoffers.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/currentstudents/studentservices/publishingimages/specialoffers/specialoffers.jpg");
+        if (document.getElementById('divBanner').getAttribute('style').length > 0)
+            document.getElementById('divBanner').setAttribute("style", "background: url('/currentstudents/studentservices/publishingimages/specialoffers/specialoffers.jpg');background-size: 100%;background-repeat:no-repeat;");
+
+    }
+
+
+
+    if (titlelower.indexOf("/prospectivestudents/pages/schedulevisit.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/ScheduleaVisit.jpg");
+        if (document.getElementById('divBanner').getAttribute('style').length > 0)
+            document.getElementById('divBanner').setAttribute("style", "background: url('/Style%20Library/Images/AboutUOB/banners/ScheduleaVisit.jpg');background-size: 100%;background-repeat:no-repeat;");
+    }
+
+
+
+
+
+    if (titlelower.indexOf("/prospectivestudents/pages/admissionsfom.aspx") > -1) {
+        document.getElementById('aBanner').setAttribute('href', '/ProspectiveStudents/Documents/AppMed.pdf');
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/ProspectiveStudents/AdmissionsFOM.jpg");
+        if (document.getElementById('divBanner').getAttribute('style').length > 0)
+            document.getElementById('divBanner').setAttribute("style", "background: url('/Style%20Library/Images/ProspectiveStudents/AdmissionsFOM.jpg');background-size: 100%;background-repeat:no-repeat;");
+
+
+    }
+
+    if (titlelower.indexOf("/prospectivestudents/pages/undergraduateadmissions.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/AdmissionCriteria.jpg");
+        if (document.getElementById('divBanner').getAttribute('style').length > 0)
+            document.getElementById('divBanner').setAttribute("style", "background: url('/Style%20Library/Images/AboutUOB/banners/AdmissionCriteria.jpg');background-size: 100%;background-repeat:no-repeat;");
+    }
+    
+    if (titlelower.indexOf("/prospectivestudents/pages/graduateadmissions.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/AdmissionGraduate.jpg");
+        if (document.getElementById('divBanner').getAttribute('style').length > 0)
+            document.getElementById('divBanner').setAttribute("style", "background: url('/Style%20Library/Images/AboutUOB/banners/AdmissionGraduate.jpg');background-size: 100%;background-repeat:no-repeat;");
+
+
+    }
+
+
+    if (titlelower.indexOf("/currentstudents/financialsupport/") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/FinancialSupport.jpg");
+    }
+    
+   
+
+    if (titlelower.indexOf("/currentstudents/studentservices/pages/internationalstdsoffice.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/IntlStudents.jpg");
+    }
+
+    if (titlelower.indexOf("/aboutuob/pages/accreditation.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/accreditation.jpg");
+    }
+
+
+    if (titlelower.indexOf("/academics/specialprograms/pages/freshman.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/Freshman.jpg");
+    }
+
+    if (titlelower.indexOf("/academics/specialprograms/pages/intensiveenglishprog.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/Images/AboutUOB/banners/IntensiveEnglish.jpg");
+    }
+    
+     if (titlelower.indexOf("/academics/eee/pages/erasmus.aspx") > -1) {
+        document.getElementById('imgBanner').setAttribute('src', "/Academics/EEE/PublishingImages/Upgrade.jpg");
+    }
+
+
+
+ 
+ // Research Center & Institute BANNER
+
+       // DHC Banner      
+        
+        if (titlelower.indexOf("centersinstitutes/dhc/pages/pavone.aspx") > -1) {           
+            document.getElementById('imgBanner').setAttribute('src', "/CentersInstitutes/DHC/PublishingImages/Pavone.jpg");
+            document.getElementById('amazingslider-wrapper-5').setAttribute('style', 'display:none;');
+            document.getElementById('amazingslider-wrapper-5').element.hide;            
+        } 
+        
+        if (titlelower.indexOf("centersinstitutes/dhc/pages/bha.aspx") > -1) {
+    
+            document.getElementById('imgBanner').setAttribute('src', "/CentersInstitutes/DHC/PublishingImages/bha.jpg");
+            document.getElementById('amazingslider-wrapper-5').setAttribute('style', 'display:none;');
+            document.getElementById('amazingslider-wrapper-5').element.hide;
+        }
+        
+        
+        if (titlelower.indexOf("centersinstitutes/dhc/pages/arhive.aspx") > -1) {
+    
+            document.getElementById('imgBanner').setAttribute('src', "/CentersInstitutes/DHC/PublishingImages/arhive.jpg");
+            document.getElementById('amazingslider-wrapper-5').setAttribute('style', 'display:none;');
+            document.getElementById('amazingslider-wrapper-5').element.hide;
+        }
+        
+        
+        if (titlelower.indexOf("centersinstitutes/dhc/pages/morphe.aspx") > -1) {
+    
+            document.getElementById('imgBanner').setAttribute('src', "/CentersInstitutes/DHC/PublishingImages/morphe.jpg");
+            document.getElementById('amazingslider-wrapper-5').setAttribute('style', 'display:none;');
+            document.getElementById('amazingslider-wrapper-5').element.hide;
+        }
+        
+    
+    // For side menu only to be displayed in Current Student financial support
+    if (titlelower.indexOf("currentstudents/financialsupport/pages/financialsupport.aspx") > -1)
+        document.getElementById('sidemenu').setAttribute('style', "display: block");
+    else
+        document.getElementById('sidemenu').setAttribute('style', "display: none");
+
+
+      // For CDSP
+      if (titlelower.indexOf("aboutuob/cdsp/pages/default.aspx") > -1) {
+    
+ //           document.getElementById('imgBanner').setAttribute('src', "/AboutUOB/CDSP/PublishingImages/CDSP.jpg");
+  //          document.getElementById('amazingslider-wrapper-5').setAttribute('style', 'display:none;');
+            document.getElementById('amazingslider-wrapper-5').element.hide;
+        }
+
+
+    ///has to be the last IF 
+    if (document.getElementById('imgBanner').getAttribute('src').length == 0)
+        document.getElementById('imgBanner').setAttribute('src', "/Style%20Library/responsive/images/aboutpic.jpg");
+
+
+
+
+
+
+
+
+}
+
+
+
+
+function FacultyTitleDisplay() {
+    //alert("test");
+    var title = document.URL;
+    var titlelower = title.toLowerCase();
+
+    if (titlelower.indexOf("faculties/flis") > -1) {
+        //document.getElementById('titlePathLocation').setAttribute('src', "/Style%20Library/Images/FacultyofMedecine.jpg");
+        document.getElementById('facname').innerHTML = "Faculty of Library and International Studies";
+    }
+    if (titlelower.indexOf("faculties/fobm") > -1) {
+        //document.getElementById('titlePathLocation').setAttribute('src', "/Style%20Library/Images/FacultyofMedecine.jpg");
+        document.getElementById('facname').innerHTML = "Faculty of Business and Management";
+
+              
+        if (titlelower.indexOf("faculties/fobm/about/pages/about.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/fobm/banners/About.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fobm/about/pages/development.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/fobm/banners/Development.jpg");
+        }
+
+
+        if (titlelower.indexOf("faculties/fobm/facilities/") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/fobm/banners/Facilities.jpg");
+        }
+
+
+        if (titlelower.indexOf("faculties/fobm/departments/pages/businessadmin.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/fobm/Departments/bba.jpg");
+        }
+
+
+        if (titlelower.indexOf("faculties/fobm/departments/pages/economics.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/fobm/departments/economics.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fobm/departments/pages/thm.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/fobm/departments/thm2.jpg");
+        }
+
+
+        if (titlelower.indexOf("faculties/fobm/departments/pages/mba.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/fobm/departments/bba.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fobm/departments/pages/atm.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/fobm/departments/mba-atm.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fobm/departments/pages/msaccountingfinance.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/fobm/departments/accountingfinance.jpg");
+        }
+
+
+        if (titlelower.indexOf("faculties/fobm/departments/pages/mshumanresource.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/fobm/departments/mshr.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fobm/departments/pages/msfinancialeconomics.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/fobm/departments/economics.jpg");
+        }
+
+
+        if (titlelower.indexOf("faculties/fobm/departments/pages/emba.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/fobm/departments/emba.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fobm/departments/pages/dba.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/fobm/Departments/dba.jpg");
+        }
+        
+ //        if (titlelower.indexOf("faculties/fobm/digitalmarketing/pages/default.aspx") > -1) {
+        //  alert ("DM");
+   //       document.getElementById('amazingslider-wrapper-5').style.display = 'none';
+  //        document.getElementById('PathContainer').style.display = 'none';
+  //        document.getElementById('imgFacultyBanner').setAttribute('src', "/faculties/FOBM/DigitalMarketing/PublishingImages/DigitalMarketing.jpg");
+  //      }
+        
+        
+
+
+
+    }
+
+
+    // not working - this function is not viewable from the PresidenceyInner master page! 
+    if (titlelower.indexOf("aboutuob/presidency") > -1) {
+        //	alert("president2");
+        //for  President biography
+        var bkmark = "Bio";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "Bio";
+
+        //		document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+
+
+
+    if (titlelower.indexOf("aboutuob/vice-president") > -1) {
+
+        //for the vice President biography
+        var bkmark = "Bio";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "Bio";
+
+        document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+
+
+    if (titlelower.indexOf("aboutuob/coo") > -1) {
+
+        //for the vice President biography
+        var bkmark = "Bio";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "Bio";
+
+        document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+
+
+
+
+  // FOR Erasmus+ to display 1st buton content on page load
+    if (titlelower.indexOf("/academics") > -1) {
+
+        // FOR Erasmus+ to display 1st buton content on page load
+        var bkmark = "About";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "About";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+
+
+
+
+    // FOR IOE to display 1st buton content on page load
+    if (titlelower.indexOf("/ioe") > -1) {
+    
+        // FOR IOE to display 1st buton content on page load
+        var bkmark = "Mcr";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "Mcr";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+
+
+    // FOR GIS to display 1st buton content on page load
+    if (titlelower.indexOf("/gis") > -1) {
+    
+        // FOR GIS to display 1st buton content on page load
+        var bkmark = "Cat1";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "Cat1";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+
+
+
+    // FOR FHS to display 1st buton content on page load
+    if (titlelower.indexOf("/fhs") > -1) {
+
+        // FOR FHS to display 1st buton content on page load
+        var bkmark = "About";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "About";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+
+
+    // FOR FHS to display 1st buton content on page load of NEWSLETTER ISSUE 2
+    if (titlelower.indexOf("/fhs/newsletter2") > -1) {
+
+        // FOR FHS to display 1st buton content on page load
+        var bkmark = "ProfilingFHS";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "ProfilingFHS";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+
+
+    // FOR FHS to display 1st buton content on page load of NEWSLETTER ISSUE 3
+    if (titlelower.indexOf("/fhs/newsletter3") > -1) {
+
+        // FOR FHS to display 1st buton content on page load
+        var bkmark = "ProfilingFHS";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "ProfilingFHS";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+
+
+    // FOR FHS to display 1st buton content on page load of NEWSLETTER ISSUE 4
+    if (titlelower.indexOf("/fhs/newsletter4") > -1) {
+
+        // FOR FHS to display 1st buton content on page load
+        var bkmark = "ProfilingFHS";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "ProfilingFHS";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+    
+    
+    
+     // FOR FHS to display 1st buton content on page load of NEWSLETTER ISSUE 5
+    if (titlelower.indexOf("/fhs/newsletter5") > -1) {
+
+        // FOR FHS to display 1st buton content on page load
+        var bkmark = "PromotionsFHS";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "PromotionsFHS";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+
+
+   // FOR FHS to display 1st buton content on page load of NEWSLETTER ISSUE 6
+    if (titlelower.indexOf("/fhs/newsletter6") > -1) {
+
+        // FOR FHS to display 1st buton content on page load
+        var bkmark = "PF";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "PF";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+
+    // FOR FHS to display 1st buton content on page load of NEWSLETTER ISSUE 7
+    if (titlelower.indexOf("/fhs/newsletter7") > -1) {
+
+        // FOR FHS to display 1st buton content on page load
+        var bkmark = "PF";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "PF";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+    
+    
+    // FOR FHS to display 1st buton content on page load of NEWSLETTER ISSUE 8
+    if (titlelower.indexOf("/fhs/newsletter8") > -1) {
+
+        // FOR FHS to display 1st buton content on page load
+        var bkmark = "PF";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "PF";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+    
+     // FOR FHS to display 1st buton content on page load of NEWSLETTER ISSUE 9
+    if (titlelower.indexOf("/fhs/newsletter9") > -1) {
+
+        // FOR FHS to display 1st buton content on page load
+        var bkmark = "PF";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "PF";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+    
+     // FOR FHS to display 1st buton content on page load of NEWSLETTER ISSUE 10
+    if (titlelower.indexOf("/fhs/newsletter10") > -1) {
+
+        // FOR FHS to display 1st buton content on page load
+        var bkmark = "PF";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "PF";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+
+
+
+
+
+
+
+    // FOR FOM to display 1st buton content on page load
+    if (titlelower.indexOf("/fom") > -1) {
+
+        // FOR FOM to display 2nd buton content on page load
+        var bkmark = "About";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "About";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+
+    // FOR THM to display 1st buton content on page load
+    if (titlelower.indexOf("/fobm") > -1) {
+
+        // FOR THM to display 1st buton content on page load
+        var bkmark = "About";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "About";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+
+
+
+    // FOR FOE to display 1st buton content on page load
+    if (titlelower.indexOf("/foe") > -1) {
+        //alert("test");
+
+        var bkmark = "Message";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "Message";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+
+
+    // FOR IOT (AntiochianConference)to display 1st buton content on page load
+    if (titlelower.indexOf("/antiochianconference") > -1) {
+     //   alert("test");
+
+        var bkmark = "English";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "English";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+    
+     // FOR IOT (AntiochEarlyChristianity) to display 1st buton content on page load
+    if (titlelower.indexOf("/antiochearlychristianity") > -1) {
+      //  alert("english");
+
+        var bkmark = "Program";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "Program";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+
+
+
+    // FOR IFFT to display About buton content on page load
+    if (titlelower.indexOf("/ifft") > -1) {
+        //alert("test");
+        // FOR THM to display 1st buton content on page load
+        var bkmark = "About";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "About";
+
+        //	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+    
+    
+    
+    // FOR CHR in Health Sciences Research to display About buton content on page load
+     if (titlelower.indexOf("/faculties/fhs/research/pages/chr.aspx") > -1)
+ {
+    //    alert("CHR");
+        // FOR CHR  to display 1st buton content on page load
+        var bkmark = "About";
+        if (title.indexOf("#") > -1)
+            bkmark = title.split('#')[1];
+        else
+            bkmark = "About";
+
+    //    	document.getElementById('imgBanner').setAttribute('style', "display:none");
+
+        toggleContent(bkmark);
+
+    }
+      
+   
+
+    // To hide the banner on the news page in the faculties and keep it other places like deptss
+    if (titlelower.indexOf("newsevents") > -1) {
+        //   alert(document.getElementById('facname'));
+        //For FOE 
+        document.getElementById('lblDeptTitle').setAttribute('style', 'display:none;');
+        document.getElementById('lblDeptTitle').element.hide;
+
+        //For others 
+        document.getElementById('imgFacultyBanner').setAttribute('style', 'display:none;');
+        document.getElementById('imgFacultyBanner').element.hide;
+
+    }
+
+    //	if (titlelower .indexOf("details") > -1))
+    //	{
+    //alert(document.getElementById('amazingslider-wrapper-5');
+    //		   document.getElementById('amazingslider-wrapper-5').setAttribute('style', 'display:none;');
+    //		   document.getElementById('amazingslider-wrapper-5').element.hide;
+
+    //		}
+
+
+
+    if (titlelower.indexOf("faculties/foe") > -1) {
+        // alert("test1");
+        //document.getElementById('titlePathLocation').setAttribute('src', "/Style%20Library/Images/FacultyofMedecine.jpg");
+        var bkmark = "About";
+        document.getElementById('facname').innerHTML = "Faculty of Engineering";
+
+
+ 	
+
+
+
+        //BANNER UPDATES for Departments
+        if (titlelower.indexOf("faculties/foe/departments/") > -1) {
+            //	alert("test");
+            if (title.indexOf("#") > -1)
+                bkmark = title.split('#')[1];
+            else
+                bkmark = "Undergrad";
+            toggleContent(bkmark);
+            
+            
+            if (titlelower.indexOf("faculties/foe/departments/pages/engineeringmanagement") > -1) {
+            //	alert("test");
+            if (title.indexOf("#") > -1)
+                bkmark = title.split('#')[1];
+            else
+                bkmark = "About";
+            toggleContent(bkmark);
+          }
+
+
+            if (titlelower.indexOf("faculties/foe/departments/pages/electrical") > -1) {
+                //	alert("electrical");
+                document.getElementById('bgimgFaculty').setAttribute("style", "background-size: cover;background-repeat:no-repeat; background-image: url('/Style%20Library/Images/Faculties/FOE/Banner/Electrical.jpg');");
+                document.getElementById('lblDeptMissionMobile').textContent = "Our mission is to develop and maintain excellence in education through Programs of sophisticated analytical and design components, and with a strongly-embedded commitment to tackling and solving problems, at the national and regional level, to ensure that graduates possess the knowledge and professional skills necessary to become electrical engineers of the highest caliber.";
+                document.getElementById('lblDeptMission').textContent = "Our mission is to develop and maintain excellence in education through Programs of sophisticated analytical and design components, and with a strongly-embedded commitment to tackling and solving problems, at the national and regional level, to ensure that graduates possess the knowledge and professional skills necessary to become electrical engineers of the highest caliber.";
+                document.getElementById('lblDeptTitle').innerHTML = "<img  style='max-width: 100%; height: auto;visibility:hidden;' src='/Style%20Library/Images/Faculties/FOE/Banner/Electrical.jpg'  alt='' title='' data-description='' />Department of<br />Electrical<br />Engineering";
+                toggleContent(bkmark);
+            }
+            if (titlelower.indexOf("faculties/foe/departments/pages/computer") > -1) {
+                //	alert("test");
+                document.getElementById('bgimgFaculty').setAttribute("style", "background-size: cover;background-repeat:no-repeat; background-image: url('/Style%20Library/Images/Faculties/FOE/Banner/Computer.jpg');");
+                document.getElementById('lblDeptMissionMobile').textContent = "Our mission is to foster excellence in computing by providing high quality, accredited educational experience that prepares students for success in engineering practice and advanced studies to serve the academic, professional and computing communities in Lebanon and the region by creating, expanding, and disseminating knowledge through scholarly activities.";
+                document.getElementById('lblDeptMission').textContent = "Our mission is to foster excellence in computing by providing high quality, accredited educational experience that prepares students for success in engineering practice and advanced studies to serve the academic, professional and computing communities in Lebanon and the region by creating, expanding, and disseminating knowledge through scholarly activities.";
+                document.getElementById('lblDeptTitle').innerHTML = "<img  style='max-width: 100%; height: auto;visibility:hidden;' src='/Style%20Library/Images/Faculties/FOE/Banner/Computer.jpg'  alt='' title='' data-description='' />Department of<br />Computer<br />Engineering";
+
+
+                //document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOE/Banner/Computer.jpg");
+                toggleContent(bkmark);
+
+            }
+
+            if (titlelower.indexOf("faculties/foe/departments/pages/sslc") > -1) {
+                //alert('123');
+                document.getElementById('bgimgFaculty').setAttribute("style", "background-size: cover;background-repeat:no-repeat; background-image: url('/Style%20Library/Images/Faculties/FOE/Banner/centersinstitutes.jpg');");
+                document.getElementById('lblDeptMissionMobile').textContent = "";
+                document.getElementById('lblDeptMission').textContent = "In line with its beliefs in keeping all forms of communication between all its stakeholders open, the Department of Mechanical Engineering has recently established its Staff-Student Liaison Committee (SSLC). The SSLC is intended to be a forum for formal discussion between Students, Staff and Faculty members on Departmental issues and raises its views and recommendations to the Department at regular intervals.";
+                document.getElementById('lblDeptTitle').innerHTML = "<img  style='max-width: 100%; height: auto;visibility:hidden;' src='/Style%20Library/Images/Faculties/FOE/Banner/civil.jpg'  alt='' title='' data-description='' />Staff-Student Liaison <br/>Committee(SSLC)";
+
+                //document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOE/Banner/civil.jpg");
+                toggleContent(bkmark);
+
+            }
+
+
+            if (titlelower.indexOf("faculties/foe/departments/pages/civil") > -1) {
+
+                document.getElementById('bgimgFaculty').setAttribute("style", "background-size: cover;background-repeat:no-repeat; background-image: url('/Style%20Library/Images/Faculties/FOE/Banner/civil_.jpg');");
+                document.getElementById('lblDeptMissionMobile').textContent = "The mission of the Civil Engineering Department is to create an environment that promotes the mastery, development and dissemination of the theoretical knowledge and practical methods of our discipline, thus providing students with the preparation, skills, and orientation that enable them to compete and earn distinction as professional civil engineers.";
+                document.getElementById('lblDeptMission').textContent = "The mission of the Civil Engineering Department is to create an environment that promotes the mastery, development and dissemination of the theoretical knowledge and practical methods of our discipline, thus providing students with the preparation, skills, and orientation that enable them to compete and earn distinction as professional civil engineers.";
+                document.getElementById('lblDeptTitle').innerHTML = "<img  style='max-width: 100%; height: auto;visibility:hidden;' src='/Style%20Library/Images/Faculties/FOE/Banner/civil.jpg'  alt='' title='' data-description='' />Department of<br />civil & Environmental<br />Engineering";
+
+                //document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOE/Banner/civil.jpg");
+                toggleContent(bkmark);
+
+            }
+
+            if (titlelower.indexOf("faculties/foe/departments/pages/mechanical") > -1) {
+
+                document.getElementById('bgimgFaculty').setAttribute("style", "background-size: cover;background-repeat:no-repeat; background-image: url('/Style%20Library/Images/Faculties/FOE/Banner/Mechanical.jpg');");
+                document.getElementById('lblDeptMissionMobile').textContent = "The Department of Mechanical Engineering strives for excellence in all its academic endeavours by providing the best learning opportunities for its students and the best services to the community.";
+                document.getElementById('lblDeptMission').textContent = "The Department of Mechanical Engineering strives for excellence in all its academic endeavours by providing the best learning opportunities for its students and the best services to the community.";
+                document.getElementById('lblDeptTitle').innerHTML = "<img  style='max-width: 100%; height: auto;visibility:hidden;' src='/Style%20Library/Images/Faculties/FOE/Banner/Mechanical.jpg'  alt='' title='' data-description='' />Department of<br />Mechanical<br />Engineering";
+
+
+                //document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOE/Banner/Mechanical.jpg");
+                toggleContent(bkmark);
+            }
+            if (titlelower.indexOf("faculties/foe/departments/pages/chemical") > -1) {
+                document.getElementById('bgimgFaculty').setAttribute("style", "background-size: cover;background-repeat:no-repeat; background-image: url('/Style%20Library/Images/Faculties/FOE/Banner/chemical.jpg');");
+                document.getElementById('lblDeptMissionMobile').textContent = "The mission of the Chemical Engineering Department is to fulfil high standards of educational excellence and to encourage the pursuit of knowledge in highly advanced areas enabling students to develop creative solutions to problems confronting the industry, all while empowering them with the principles and technical skills of chemical engineering.";
+                document.getElementById('lblDeptMission').textContent = "The mission of the Chemical Engineering Department is to fulfil high standards of educational excellence and to encourage the pursuit of knowledge in highly advanced areas enabling students to develop creative solutions to problems confronting the industry, all while empowering them with the principles and technical skills of chemical engineering.";
+                document.getElementById('lblDeptTitle').innerHTML = "<img  style='max-width: 100%; height: auto;visibility:hidden;' src='/Style%20Library/Images/Faculties/FOE/Banner/Chemical.jpg'  alt='' title='' data-description='' />Department of<br />Chemical<br />Engineering";
+
+
+                //document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOE/Banner/chemical.jpg");
+                toggleContent(bkmark);
+            }
+
+            if (titlelower.indexOf("faculties/foe/departments/pages/1map1million") > -1) {
+                document.getElementById('bgimgFaculty').setAttribute("style", "background-size: cover;background-repeat:no-repeat center center; background-image: url('/Style%20Library/Images/Faculties/FOE/Banner/1map.jpg');");
+                document.getElementById('lblDeptTitle').innerHTML = "<div style='text-align:center; text-transform: none; '><h1 class='hidden-xs hidden-sm' style='color:white;'><br/>The 1MAP 1 Million<br/>Action Postcard Initiative</h1><h2 class='hidden-md hidden-lg' style='color:white;'><br/>The 1MAP 1 Million<br/>Action Postcard Initiative</h2></div>";
+
+
+
+            }
+
+            if (titlelower.indexOf("faculties/foe/departments/pages/engineeringmanagement") > -1) {
+
+                document.getElementById('bgimgFaculty').setAttribute("style", "background-size: cover;background-repeat:no-repeat; background-image: url('/Style%20Library/Images/Faculties/FOE/Banner/EngManagement.jpg');");
+                document.getElementById('lblDeptMissionMobile').textContent = "The mission of the graduate program of Engineering Management at the University Of Balamand (UOB) is to prepare graduates for lifelong productive careers in engineering management, by providing a stimulating and supportive environment for high-quality education and research. ";
+                document.getElementById('lblDeptMission').textContent = "The mission of the graduate program of Engineering Management at the University Of Balamand (UOB) is to prepare graduates for lifelong productive careers in engineering management, by providing a stimulating and supportive environment for high-quality education and research. ";
+                document.getElementById('lblDeptTitle').innerHTML = "<img  style='max-width: 100%; height: auto;visibility:hidden;' src='/Style%20Library/Images/Faculties/FOE/Banner/EngManagement.jpg'  alt='' title='' data-description='' />Department of<br />Engineering<br />Management";
+
+                //document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOE/Banner/EngManagement.jpg");
+                toggleContent(bkmark);
+            }
+        }
+
+        else {
+
+            //BANNER other UPDATES
+            document.getElementById('bgimgFaculty').innerHTML = "<img id='imgFacultyBanner' src=''  alt='' title='' data-description='' />";
+            document.getElementById('lblDeptMissionMobile').setAttribute("class", "hidden-xs");
+            //document.getElementById('lblDeptMission').setAttribute("class", "hidden-md hidden-lg");
+            //document.getElementById('imgFacultyBanner').setAttribute("style", "background-size: cover;background-repeat:no-repeat;");
+            //Banner updates general
+            if (titlelower.indexOf("faculties/foe/about/pages/about.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOE/Banner/About.jpg");
+            if (titlelower.indexOf("faculties/foe/centersinstitutes/") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOE/Banner/centersinstitutes.jpg");
+            if (titlelower.indexOf("faculties/foe/centersinstitutes/pages/geoaiacademy.aspx") > -1)
+                document.getElementById('imgFacultyBanner').style.display = 'none';
+            if (titlelower.indexOf("faculties/foe/about/pages/messagedean.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('style', "display:none");
+            if (titlelower.indexOf("faculties/foe/about/pages/deanoffice.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOE/Banner/DeansOffice.jpg");
+            if (titlelower.indexOf("faculties/foe/facilities/") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOE/Banner/Facilities.jpg");
+            if (titlelower.indexOf("faculties/foe/about/pages/newsevents.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOE/Banner/NewsEvents.jpg");
+            if (titlelower.indexOf("faculties/foe/research/") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOE/Banner/ResearchAreas.jpg");
+            if (titlelower.indexOf("faculties/foe/about/pages/studentgroups.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOE/Banner/StudentGroups.jpg");
+            if (titlelower.indexOf("faculties/foe/facilities/pages/uobwwtpp.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOE/Banner/WastewaterTreatment.jpg");
+            if (titlelower.indexOf("faculties/foe/facilities/pages/uobweatherstation.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOE/Banner/WeatherStation.jpg");
+            if (titlelower.indexOf("/faculties/FOE/Departments/Pages/SSLC.aspx") > -1) {
+                //alert('123');
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOE/Banner/centersinstitutes.jpg");
+
+            }
+        }
+
+
+
+    }
+    if (titlelower.indexOf("faculties/fas") > -1) {
+        //document.getElementById('titlePathLocation').setAttribute('src', "/Style%20Library/Images/FacultyofMedecine.jpg");
+        document.getElementById('facname').innerHTML = "Faculty of Arts and Sciences";
+        //BANNER UPDATES
+        if (titlelower.indexOf("faculties/fas/about/pages/about.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/About.jpg");
+        }
+        if (titlelower.indexOf("faculties/fas/about/pages/mission.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/About.jpg");
+        }
+        if (titlelower.indexOf("faculties/fas/about/pages/organizationalstructure.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/About.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fas/about/pages/messagedean.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/MessageDean.jpg");
+        }
+
+
+        ///arts departments
+        if (titlelower.indexOf("faculties/fas/departments/pages/arabiclanguage.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/Arabic.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fas/departments/pages/education.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/Education.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fas/departments/pages/englishlanguage.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/English.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fas/departments/pages/languefrancais.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/French.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fas/departments/pages/languagestranslation.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/LanguagesTranslation.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fas/departments/pages/massmediacom.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/MassMediaCom.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fas/departments/pages/physicaleducation.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/PhysicalEducation.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fas/departments/pages/politicalscience.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/PoliticalScience.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fas/departments/pages/psychology.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/Psychology.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fas/departments/pages/culturalstudies.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/CulturalStudies.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fas/departments/pages/theatricalstudies.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/TheatricalStudies.jpg");
+        }
+
+
+
+        ///sciences departments
+        if (titlelower.indexOf("faculties/fas/departments/pages/biology.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/Biology.jpg");
+        }
+        if (titlelower.indexOf("faculties/fas/departments/pages/chemistry.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/Chemistry.jpg");
+        }
+        if (titlelower.indexOf("faculties/fas/departments/pages/computerscience.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/ComputerScience.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fas/departments/pages/environmentalscience.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/EnvironmentalScience.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fas/departments/pages/mathematics.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/Mathematics.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fas/departments/pages/physics.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/Physics.jpg");
+        }
+        if (titlelower.indexOf("faculties/fas/departments/pages/premedicalstudies.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/PremedicalStudies.jpg");
+        }
+        if (titlelower.indexOf("faculties/fas/departments/pages/foodscience.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/FoodScience.jpg");
+        }
+        if (titlelower.indexOf("faculties/fas/research/pages/") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FAS/Banners/Research.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fas/newsevents/pages/") > -1) {
+            document.getElementById('imgFacultyBanner').style.display = 'none';
+        }
+
+        if (titlelower.indexOf("faculties/fas/facilities/pages/") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', '/_catalogs/masterpage/FOSGalleryImages/FOSHome.jpg');
+        }
+
+
+        //END BANNER  UPDATES
+    }
+    if (titlelower.indexOf("faculties/ifft") > -1) {
+        //document.getElementById('titlePathLocation').setAttribute('src', "/Style%20Library/Images/FacultyofMedecine.jpg");
+        document.getElementById('facname').innerHTML = "Issam Fares Faculty of Technology";
+        //BANNER UPDATES
+        if (titlelower.indexOf("faculties/ifft/about/pages/overview.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/ifft/Banners/ifft10.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/ifft/about/pages/messagedirector.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/ifft/Banners/ifft10.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/ifft/departments/pages/mechatronics.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/ifft/Banners/ifft4.jpg");
+        }
+        /*if(titlelower .indexOf("faculties/ifft/departments/pages/telecommunicationnetworking.aspx") > -1)
+            {
+                    document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/ifft/Banners/ifft4.jpg");
+                    }*/
+        if (titlelower.indexOf("faculties/ifft/departments/pages/civilconstruction.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/ifft/Banners/ifft9.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/ifft/departments/pages/businessmanagement.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/ifft/Banners/ifft11.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/ifft/departments/pages/agriculturefood.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/ifft/Banners/ifft7.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/ifft/facilities/") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/ifft/Banners/ifft8.jpg");
+        }
+
+        ///has to be the last IF in IFFT
+        if (document.getElementById('imgFacultyBanner').getAttribute('src').length == 0) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/ifft/Banners/ifft8.jpg");
+        }
+
+        //END BANNER  UPDATES
+    }
+    
+    
+
+
+    if (titlelower.indexOf("faculties/fhs") > -1) {
+        // alert(document.getElementById('imgFacultyBanner'));
+        document.getElementById('facname').innerHTML = "Faculty of Health Sciences";
+        //For newsleeter title above banner
+        if (titlelower.indexOf("/faculties/fhs/newsletter") > -1)
+            document.getElementById('facname').innerHTML = "";
+
+
+              
+
+        //For newsleeter cover photo
+        if (titlelower.indexOf("/faculties/fhs/newsletter") > -1) {
+            if (titlelower.indexOf("/faculties/fhs/newsletter/pages/default.aspx") > -1) {
+                if (title.indexOf("#") > -1)
+                    bkmark = title.split('#')[1];
+                else
+                    bkmark = "Newsletter";
+
+                //alert(title);
+
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/faculties/FHS/Newsletter/PublishingImages/Cover/FHSNewsletter.jpg");
+                document.getElementById('lblDeptTitle').innerHTML = "<img style='max-width: 100%; height: auto;' src='/faculties/FHS/Newsletter/PublishingImages/Cover/FHSNewsletter.jpg'  alt='' title='' data-description='' />Faculty of Health Sciences Newsletter<br>Issue 1 – June 2021";
+
+                toggleContent(bkmark);
+
+            }
+            else {
+                document.getElementById('imgFacultyBanner').setAttribute('style', 'display:none;');
+                document.getElementById('imgFacultyBanner').element.hide;
+            }
+        }
+        
+        if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/healtheconomics.aspx") > -1)
+      //  alert ("h e");
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/faculties/FHS/AcademicPrograms/PublishingImages/HealthEconomics.jpg");
+
+		if (titlelower.indexOf("/faculties/fhs/healthinformatics/pages/default.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/faculties/FHS/academicprograms/PublishingImages/HealthInformatics/HealthInformatics.jpg");
+
+        if (titlelower.indexOf("/faculties/fhs/healthinformatics/pages/healthinformatics.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/faculties/FHS/academicprograms/PublishingImages/HealthInformatics/HealthInformatics.jpg");
+                
+                if (window.location.protocol === "http:")
+                         window.location.protocol = "https:";
+
+
+        if (titlelower.indexOf("faculties/fhs/academicprograms/") > -1) {
+ 
+
+            //BANNER UPDATES
+            if (titlelower.indexOf("faculties/fhs/academicprograms/pages/publichealth.aspx") > -1) {
+                if (title.indexOf("#") > -1)
+                    bkmark = title.split('#')[1];
+                else
+                    bkmark = "HealthPromotion";
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/PublicHealth.jpg");
+                toggleContent(bkmark);
+            }
+
+
+            if (titlelower.indexOf("faculties/fhs/academicprograms/pages/ph.aspx") > -1) {
+                if (title.indexOf("#") > -1)
+                    bkmark = title.split('#')[1];
+                else
+                    bkmark = "About";
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/PH.jpg");
+                toggleContent(bkmark);
+            }
+
+
+            if (titlelower.indexOf("faculties/fhs/academicprograms/pages/publichealth/") > -1) {
+                if (title.indexOf("#") > -1)
+                    bkmark = title.split('#')[1];
+                else
+                    bkmark = "About";
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/PH.jpg");
+                toggleContent(bkmark);
+            }
+            
+          //    alert(" A P - H I ");
+            if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/healthinformatics.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/faculties/FHS/academicprograms/PublishingImages/HealthInformatics/HealthInformatics.jpg");
+
+            if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/hiprogram.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/faculties/FHS/academicprograms/PublishingImages/HealthInformatics/HealthInformatics.jpg");
+                
+            	if (window.location.protocol === "http:")
+                         window.location.protocol = "https:";
+
+                
+            if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/publichealth.aspx#healthpromotion") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/HealthPromotion.jpg");
+
+            if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/programs/bshealthpromotion.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/PH.jpg");
+
+            if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/programs/bspublichealthdevsciences.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/PH.jpg");
+
+            if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/programs/mspublichealth.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/PH.jpg");
+
+            if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/programs/bsclinicallabscience.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/Med-Lab.jpg");
+
+            if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/programs/bsnursing.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/NursingProgram.jpg");
+
+            if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/programs/laddernursing.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/NursingProgram.jpg");
+
+            if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/programs/bsnutritionalsciences.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/NutritionalSciences.jpg");
+
+            if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/programs/msclinicallabsciences.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/Med-Lab.jpg");
+
+            if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/programs/msnursing.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/NursingProgram.jpg");
+
+            if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/programs/profmslabmanagement.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/Med-Lab.jpg");
+
+            if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/programs/premed.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/PreMed.jpg");
+
+            if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/programs/minors.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/Nutrition.jpg");
+
+
+            if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/programs/englishprogram.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/EnglishProgram.jpg");
+
+
+
+
+
+            if (titlelower.indexOf("faculties/fhs/academicprograms/pages/medicallaboratorysciences.aspx") > -1) {
+                if (title.indexOf("#") > -1)
+                    bkmark = title.split('#')[1];
+                else
+                    bkmark = "MLS";
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/Medicallab.jpg");
+                toggleContent(bkmark);
+            }
+
+            if (titlelower.indexOf("faculties/fhs/academicprograms/pages/medicallab.aspx") > -1) {
+                if (title.indexOf("#") > -1)
+                    bkmark = title.split('#')[1];
+                else
+                    bkmark = "About";
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/Med-Lab.jpg");
+                toggleContent(bkmark);
+            }
+
+
+
+
+            if (titlelower.indexOf("faculties/fhs/academicprograms/pages/nursing.aspx") > -1) {
+                if (title.indexOf("#") > -1)
+                    bkmark = title.split('#')[1];
+                else
+                    bkmark = "Undergrad";
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/Nursing.jpg");
+                toggleContent(bkmark);
+            }
+
+            if (titlelower.indexOf("faculties/fhs/academicprograms/pages/nursingprogram.aspx") > -1) {
+                if (title.indexOf("#") > -1)
+                    bkmark = title.split('#')[1];
+                else
+                    bkmark = "About";
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/NursingProgram.jpg");
+                toggleContent(bkmark);
+            }
+            
+            
+             if (titlelower.indexOf("faculties/fhs/academicprograms/pages/optometry.aspx") > -1) {
+                if (title.indexOf("#") > -1)
+                    bkmark = title.split('#')[1];
+                else
+                    bkmark = "About";
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/Optometry.jpg");
+                toggleContent(bkmark);
+            }
+
+
+
+            if (titlelower.indexOf("faculties/fhs/academicprograms/pages/englishprogram.aspx") > -1) {
+
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/EnglishProgram.jpg");
+
+            }
+
+            if (titlelower.indexOf("faculties/fhs/academicprograms/pages/nutritionalsciences.aspx") > -1) {
+
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/Nutrition.jpg");
+
+            }
+
+            if (titlelower.indexOf("faculties/fhs/academicprograms/pages/ns.aspx") > -1) {
+
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/NutritionalSciences.jpg");
+
+            }
+
+
+            if (titlelower.indexOf("faculties/fhs/academicprograms/pages/pre-medicaltrack.aspx") > -1) {
+
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/PreMed.jpg");
+
+            }
+
+            if (titlelower.indexOf("faculties/fhs/academicprograms/pages/summerinstitute.aspx") > -1) {
+                //alert("TEST");           		
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/faculties/FHS/AcademicPrograms/PublishingImages/SIBanner.jpg");
+
+            }
+
+            if (titlelower.indexOf("faculties/fhs/academicprograms/pages/aihealthcare.aspx") > -1) {
+                //alert("TEST");           		
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/faculties/FHS/AcademicPrograms/PublishingImages/SIBanner.jpg");
+
+            }
+
+            if (titlelower.indexOf("faculties/fhs/academicprograms/pages/telementalhealth.aspx") > -1) {
+                //alert("TEST");           		
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/faculties/FHS/AcademicPrograms/PublishingImages/SIBanner.jpg");
+
+            }
+
+            if (titlelower.indexOf("faculties/fhs/academicprograms/pages/assistedreprodtech.aspx") > -1) {
+                //alert("TEST");           		
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/faculties/FHS/AcademicPrograms/PublishingImages/SIBanner.jpg");
+
+            }
+
+            if (titlelower.indexOf("faculties/fhs/academicprograms/pages/disastermanagement.aspx") > -1) {
+                //alert("TEST");           		
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/faculties/FHS/AcademicPrograms/PublishingImages/SIBanner.jpg");
+
+            }
+            
+
+
+        }
+        
+        
+         
+         
+         
+
+
+        if (titlelower.indexOf("faculties/fhs/communityengagement/pages/coacademic.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/CommunityEngagement.jpg");
+
+        }
+
+        if (titlelower.indexOf("/faculties/fhs/academicprograms/pages/communityengagement.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/CommunityEngagement.jpg");
+
+        }
+
+
+        if (titlelower.indexOf("faculties/fhs/communityengagement/pages/partnerships.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/Partnerships.jpg");
+
+        }
+
+
+        if (titlelower.indexOf("faculties/fhs/communityengagement/pages/cocurricular.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/Cocurricular.jpg");
+
+        }
+        if (titlelower.indexOf("faculties/fhs/communityengagement/pages/experiential.aspx") > -1) {
+
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/CommunityEngagement.jpg");
+
+        }
+
+        if (titlelower.indexOf("faculties/fhs/about/") > -1) {
+
+            if (titlelower.indexOf("faculties/fhs/about/pages/fhsglance.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/FHSGlance.jpg");
+            if (titlelower.indexOf("faculties/fhs/about/pages/mission.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/FHSMission.jpg");
+            if (titlelower.indexOf("faculties/fhs/about/pages/history.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/History.jpg");
+
+            if (titlelower.indexOf("faculties/fhs/about/pages/messagedean.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('style', "display:none");
+
+            if (titlelower.indexOf("faculties/fhs/about/pages/locationfacilities.aspx") > -1)
+                document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/location.jpg");
+
+
+        }
+
+        if (titlelower.indexOf("faculties/fhs/research/pages/research.aspx") > -1)
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/ResearchSeminars.jpg");
+            
+        if (titlelower.indexOf("faculties/fhs/research/pages/chr.aspx") > -1)
+         document.getElementById('imgFacultyBanner').setAttribute('style', "display:none");
+ //           document.getElementById('imgFacultyBanner').setAttribute('src', "/faculties/FHS/Research/PublishingImages/CHR/CHRBanner.jpg");
+
+
+
+        //END FHS BANNER  UPDATES
+        ///has to be the last IF in FHS
+        if (document.getElementById('imgFacultyBanner').getAttribute('src').length == 0) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FHS/Banners/fhsmain1.jpg");
+        }
+
+    }
+
+
+    if (titlelower.indexOf("faculties/fom") > -1) {
+        document.getElementById('facname').innerHTML = "Faculty of Medicine and Medical Sciences";
+
+        //BANNER UPDATES
+        if (titlelower.indexOf("faculties/fom/academicprograms/pages/academicregulations.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOM/Banners/AcademicReg.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fom/about/pages/affiliations.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOM/Banners/Affiliations.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fom/academicprograms/pages/departments.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOM/Banners/Departments.jpg");
+        }
+        if (titlelower.indexOf("faculties/fom/about/pages/factsfigures.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOM/Banners/FactsFigures.jpg");
+        }
+        if (titlelower.indexOf("faculties/fom/academicprograms/pages/admissions.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOM/Banners/FOMAdmissions.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fom/about/pages/historyevolution.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOM/Banners/History.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fom/academicprograms/pages/mdprogram.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOM/Banners/MDProgram.jpg");
+        }
+
+        if (titlelower.indexOf("faculties/fom/about/pages/messagedean.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOM/Banners/MessageDean.jpg");
+        }
+        if (titlelower.indexOf("faculties/fom/about/pages/mission.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOM/Banners/Mission.jpg");
+        }
+        if (titlelower.indexOf("faculties/fom/academicprograms/pages/msbiomedical.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOM/Banners/MSBiomedical.jpg");
+        }
+        if (titlelower.indexOf("faculties/fom/academicprograms/pages/pme.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOM/Banners/PME.jpg");
+        }
+        if (titlelower.indexOf("faculties/fom/facilities/pages/researchlabs.aspx") > -1) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOM/Banners/Research.jpg");
+        }
+
+
+        ///has to be the last IF in FOM
+        if (document.getElementById('imgFacultyBanner').getAttribute('src').length == 0) {
+            document.getElementById('imgFacultyBanner').setAttribute('src', "/Style%20Library/Images/Faculties/FOM/Banners/MSAdmission.jpg");
+        }
+
+        //END BANNER  UPDATES
+    }
+
+
+    //DAM website
+    if (titlelower.indexOf("balamand.edu.lb/dam/") > -1) {
+        document.getElementById('facname').innerHTML = "Department of Archaeology and Museology";
+
+        //BANNER UPDATES
+
+
+        if (titlelower.indexOf("/dam/courses/") > -1) {
+            // alert("default");
+            document.getElementById('archaeology').style.display = "none";
+            document.getElementById('musuem').style.display = "none";
+            document.getElementById('abt').style.display = "block";
+        }
+
+        if (titlelower.indexOf("/dam/museummuseology/") > -1) {
+            // alert("default");
+            document.getElementById('archaeology').style.display = "none";
+            document.getElementById('musuem').style.display = "none";
+            document.getElementById('abt').style.display = "block";
+        }
+
+        if (titlelower.indexOf("dam/irthuna/") > -1) {
+            // alert("default");
+            document.getElementById('archaeology').style.display = "none";
+            document.getElementById('musuem').style.display = "none";
+            document.getElementById('abt').style.display = "block";
+        }
+
+
+        if (titlelower.indexOf("dam/pages") > -1) {
+            // alert("default");
+            document.getElementById('archaeology').style.display = "none";
+            document.getElementById('musuem').style.display = "none";
+            document.getElementById('abt').style.display = "block";
+        }
+
+
+
+        if (titlelower.indexOf("dam/about/") > -1) {
+            //      alert("abt");
+            document.getElementById('archaeology').style.display = "none";
+            document.getElementById('musuem').style.display = "none";
+            document.getElementById('abt').style.display = "block";
+        }
+
+        if (titlelower.indexOf("dam/archaeology/") > -1) {
+            //         alert("arch");
+            document.getElementById('abt').style.display = "none";
+            document.getElementById('musuem').style.display = "none";
+            document.getElementById('archaeology').style.display = "block";
+        }
+        if (titlelower.indexOf("dam/museummuseology/") > -1) {
+            //alert("musuem");
+            document.getElementById('abt').style.display = "none";
+            document.getElementById('archaeology').style.display = "none";
+            document.getElementById('musuem').style.display = "block";
+
+        }
+
+    }
+    
+   
+    
+}
+
+
+
+function toggleContent(theContent) {
+    var allContent = document.getElementsByClassName("divHidContent");
+    var paddingClass = "";
+    for (var i = 0, len = allContent.length; i < len; i++) {
+        var divContent = allContent[i];
+        if (i == 0)
+            paddingClass = "btnsDeptLeft col-lg-2 col-md-2 col-sm-6 col-xs-12";
+        else {
+
+            if (i == (len - 1))
+                paddingClass = "btnsDeptRight col-lg-2 col-md-2 col-sm-6 col-xs-12";
+            else
+                paddingClass = "btnsDeptCenter col-lg-2 col-md-2 col-sm-6 col-xs-12";
+        }
+
+
+        if (divContent.getAttribute('id') == theContent) {
+            divContent.style.display = 'block';
+            eval("document.getElementById('mnu" + theContent + "').className = 'btnsDeptSelected " + paddingClass + "';");
+
+
+        }
+        else {
+            divContent.style.display = 'none';
+            eval("document.getElementById('mnu" + divContent.getAttribute('id') + "').className = 'btnsDept " + paddingClass + "';");
+        }
+
+    }
+
+}
+
+
